@@ -1,33 +1,59 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights resvered.
+ */
 package ohos_app_cangjie_entry
 
-internal import ohos.base.LengthProp
-internal import ohos.component.Column
-internal import ohos.component.Row
-internal import ohos.component.Button
-internal import ohos.component.Text
-internal import ohos.component.CustomView
-internal import ohos.component.CJEntry
-internal import ohos.component.loadNativeView
-internal import ohos.state_manage.SubscriberManager
-internal import ohos.state_manage.ObservedProperty
-internal import ohos.state_manage.LocalStorage
-import ohos.state_macro_manage.Entry
-import ohos.state_macro_manage.Component
-import ohos.state_macro_manage.State
-import ohos.state_macro_manage.r
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
+import ohos.state_macro_manage.*
+import ohos.router.Router
+import ohos.prompt_action.*
+
+class RouterBean {
+    private var router: String
+    private var name: String
+
+    public init(router: String, name: String) {
+        this.router = router
+        this.name = name
+    }
+
+    public func getRouter() {
+        return this.router
+    }
+
+    public func getName() {
+        return this.name
+    }
+}
 
 @Entry
 @Component
-class EntryView {
-    @State
-    var message: String = "Hello Cangjie"
+class MyView {
+    var routerNumber: Array<Int32> = [0, 1, 2]
+    var routerArr: Array<RouterBean> = [RouterBean("BannerConfigPage", "配置banner"),
+        RouterBean("IndicatorConfigPage", "配置指示器"), RouterBean("BannerSamplePage", "常见场景")]
+
     func build() {
-        Row {
-            Column {
-                Button(message).onClick {
-                    evt => AppLog.info("Hello Cangjie")
-                }.fontSize(40).height(80)
-            }.width(100.percent)
-        }.height(100.percent)
+        Column() {
+            Text("Banner能力展示").fontSize(35.vp)
+            List(space: 20, initialIndex: 0) {
+                ForEach(
+                    this.routerArr,
+                    itemGeneratorFunc: {
+                        item: RouterBean, _: Int64 => ListItem() {
+                            Button(item.getName()).width(80.percent).height(40).fontSize(26.vp).onClick(
+                                {
+                                    event =>
+                                    Router.push(url: item.getRouter())
+                                    PromptAction.showToast(message: item.getName())
+                                }
+                            )
+                        }
+                    }
+                )
+            }
+        }.width(100.percent).height(100.percent)
     }
 }

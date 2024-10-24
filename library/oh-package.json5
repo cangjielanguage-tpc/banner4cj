@@ -1,0 +1,10 @@
+{
+  "name": "@cjtpc/banner",
+  "version": "1.0.0",
+  "description": "广告图片轮播控件",
+  "main": "",
+  "author": "",
+  "license": "Apache License 2.0",
+  "dependencies": {
+  }
+}
