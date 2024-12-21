@@ -27,7 +27,7 @@
   output-type = "dynamic"
   src-dir = "src"
   target-dir = ""
-  version = "1.0.0"
+  version = "0.0.1"
   [package.package-configuration]
   [package.scripts]
 
