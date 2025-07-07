@@ -19,11 +19,11 @@
     version = "1.0.0"
 
 [package]
-  cjc-version = "0.53.12"
+  cjc-version = "0.53.20"
   compile-option = ""
   description = "广告图片轮播控件"
   link-option = ""
-  name = "cjtpc_banner"
+  name = "cjbanner"
   output-type = "dynamic"
   src-dir = "src"
   target-dir = ""

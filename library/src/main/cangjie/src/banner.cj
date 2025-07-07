@@ -1,7 +1,7 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package cjtpc_banner
+package cjbanner
 
 internal import ohos.base.*
 internal import ohos.component.*
@@ -26,9 +26,9 @@ public class BannerMargin {
 }
 
 public class AnimatedConfig {
-    var AlphaPage_minAlpha: ?UInt32 // 透明度
-    var DepthPage_minScale: ?UInt32 // 叠层
-    var MZScaleIn_minScale: ?Int64 // 魅族效果 通常配合画廊
+    var AlphaPage_minAlpha: ?Float64 // 透明度
+    var DepthPage_minScale: ?Float64 // 叠层
+    var MZScaleIn_minScale: ?Float64 // 魅族效果 通常配合画廊
     var RotateDownPage_maxRotate: ?Int64 // 圆形旋转翻页 中心点在下方
     var RotateUpPage_maxRotate: ?Int64 // 圆形旋转翻页 中心点在上方
     var RotateY_maxRotate: ?Int64 // 3D旋转翻页 旋转轴Y
@@ -36,7 +36,7 @@ public class AnimatedConfig {
     var ZoomOutPage_minScale: ?Int64 // 缩放alpha进入
     var ZoomOutPage_minAlpha: ?Int64 // 缩放alpha进入
 
-    public init(AlphaPage_minAlpha: UInt32, DepthPage_minScale: UInt32, MZScaleIn_minScale: Int64,
+    public init(AlphaPage_minAlpha: Float64, DepthPage_minScale: Float64, MZScaleIn_minScale: Float64,
         RotateDownPage_maxRotate: Int64, RotateUpPage_maxRotate: Int64, RotateY_maxRotate: Int64,
         ScaleIn_minScale: Int64, ZoomOutPage_minScale: Int64, ZoomOutPage_minAlpha: Int64) {
         this.AlphaPage_minAlpha = AlphaPage_minAlpha
@@ -73,15 +73,12 @@ public class MyDataSource <: IDataSource<BannerBean> {
 
 @Component
 public class Banner {
-    @Builder
-    func bannerContentBuilder(data: Array<MyDataSource>, index: Int64) {}
-
     @Link
     @Watch[watchBannerOptions]
     var bannerOptions: BannerOptions // Banner整体配置
 
     @BuilderParam
-    var bannerContent: (Array<BannerBean>, Int64) -> Unit
+    var bannerContent: (ObservedArrayList<BannerBean>, Int64) -> Unit
 
     @Link
     @Watch[watchUserData]
@@ -95,7 +92,7 @@ public class Banner {
     @State
     var swiperHeight: Float64 = 0.0
     @State
-    var transforms: Array<String> = Array<String>() // 当前页面的信息传递
+    var transforms: ObservedArrayList<TransformInfo> = ObservedArrayList<TransformInfo>() // 当前页面的信息传递
 
     var canRespTouch: Bool = true // 是否可以响应触摸
 
@@ -123,7 +120,7 @@ public class Banner {
     @State
     var animatedEnum: Int64 = 0 // 动画效果
     @State
-    var animatedConfig: AnimatedConfig = AnimatedConfig(0x88, 0, 0, 0, 0, 0, 0, 0, 0)
+    var animatedConfig: AnimatedConfig = AnimatedConfig(0.0, 0.0, 0.0, 0, 0, 0, 0, 0, 0)
 
     func resolveBoundValue() {
         // bannerMargin 边界值处理
@@ -150,6 +147,28 @@ public class Banner {
 
     func userBannerConfig() {
         this.swiperController = this.bannerOptions.controller
+        this.autoPlay = if (let Some(v) <- this.bannerOptions.autoPlay) {
+            v
+        } else {
+            false
+        }
+        this.interval=if (let Some(v) <- this.bannerOptions.interval) {
+            v
+        } else {
+            3000
+        }
+        this.indicator=this.bannerOptions.indicator
+        this.loop = this.bannerOptions.loop
+        this.duration = this.bannerOptions.duration
+        this.vertical = this.bannerOptions.vertical
+        this.curve = this.bannerOptions.curve
+        this.disableSwipe = this.bannerOptions.disableSwipe
+        this.animatedEnum = this.bannerOptions.animatedEnum
+        this.animatedConfig = if (let Some(v) <- this.bannerOptions.animatedConfig) {
+            v
+        } else {
+           AnimatedConfig(0.0, 0.0, 0.0, 0, 0, 0, 0, 0, 0)
+        }
     }
 
     func userBannerData() {
@@ -175,27 +194,36 @@ public class Banner {
     func build() {
         Column() {
             Swiper(this.swiperController) {
-                ForEach(
-                    this.data,
-                    itemGeneratorFunc: {
-                        element: BannerBean, index: Int64 => Text(element.title).size(width: 90.percent, height: 160.px).
-                            backgroundColor(0xafeeee).textAlign(TextAlign.Center).fontSize(30)
-                    }
-                )
-            }.index(this.currentPosition).autoPlay(this.autoPlay).vertical(this.vertical).disableSwipe(
-                this.disableSwipe).curve(this.curve).duration(this.duration)
-                    // 优先考虑bool为false不设置情况, 如果bool设置true, 没有设置dot和dig则为bool值, bool设置了并且设置了dot或者dig以具体设置为准
-                    .indicator(this.indicator).interval(
-                this.interval).loop(this.loop).onAreaChange(
-                {
-                    oldValue, newValue =>
-                    this.swiperWidth = newValue.width
-                    this.swiperHeight = newValue.height
-                    this.resolveBoundValue()
-                }
-            ).onChange(
-                {
-                index => match (animatedEnum) {
+                ForEach(this.data,itemGeneratorFunc: {
+                        element: BannerBean, index: Int64 =>
+                            TransformerBanner(data:this.data,
+                                index: index,
+                                verticalMode:this.vertical,
+                                bannerPreMargin:this.bannerMargin,
+                                supportAnimatedEnum:this.animatedEnum,
+                                transforms:this.transforms,
+                                bannerContent:this.bannerContent,
+                                animatedConfig:this.animatedConfig)
+                    })
+            }.index(this.currentPosition)
+            .autoPlay(this.autoPlay)
+            .vertical(this.vertical)
+            .disableSwipe(this.disableSwipe)
+            .curve(this.curve)
+            .duration(this.duration)
+            // 优先考虑bool为false不设置情况, 如果bool设置true, 没有设置dot和dig则为bool值, bool设置了并且设置了dot或者dig以具体设置为准
+            .indicator(this.indicator)
+            .interval(this.interval)
+            .loop(this.loop)
+            .onAreaChange({
+                oldValue, newValue =>
+                this.swiperWidth = newValue.width
+                this.swiperHeight = newValue.height
+                this.resolveBoundValue()
+                })
+            .onChange({index =>
+                this.bannerOptions.onChange(index)
+                match (animatedEnum) {
                     case 7 =>
                         let offset = this.bannerMargin.left
                         // offset > 0 左滑动, offset < 0 右滑动
@@ -227,42 +255,38 @@ public class Banner {
                             nextIndex = this.data.size - 1
                         }
 
-                    case _ => return
-                }
-            }).onAppear(
-                {
-                    =>
-                    let offset = this.bannerMargin.left
-                    // offset > 0 左滑动, offset < 0 右滑动
-                    let touchIndex = Int64(this.currentPosition)
+                    case _ => return}})
+            .onAppear({=>
+                let offset = this.bannerMargin.left
+                // offset > 0 左滑动, offset < 0 右滑动
+                let touchIndex = Int64(this.currentPosition)
 
-                    var preIndex = 0
-                    var nextIndex = 0
-                    // 极限值处理
-                    if (touchIndex == 0) {
-                        preIndex = this.data.size - 1
-                        nextIndex = touchIndex + 1
-                    } else if (touchIndex == this.data.size - 1) {
-                        preIndex = touchIndex - 1
-                        nextIndex = 0
-                    } else {
-                        preIndex = touchIndex - 1
-                        nextIndex = touchIndex + 1
-                    }
-                    if (preIndex < 0) {
-                        preIndex = 0
-                    }
-                    if (preIndex > this.data.size - 1) {
-                        preIndex = this.data.size - 1
-                    }
-                    if (nextIndex < 0) {
-                        nextIndex = 0
-                    }
-                    if (nextIndex > this.data.size - 1) {
-                        nextIndex = this.data.size - 1
-                    }
+                var preIndex = 0
+                var nextIndex = 0
+                // 极限值处理
+                if (touchIndex == 0) {
+                    preIndex = this.data.size - 1
+                    nextIndex = touchIndex + 1
+                } else if (touchIndex == this.data.size - 1) {
+                    preIndex = touchIndex - 1
+                    nextIndex = 0
+                } else {
+                    preIndex = touchIndex - 1
+                    nextIndex = touchIndex + 1
                 }
-            )
+                if (preIndex < 0) {
+                    preIndex = 0
+                }
+                if (preIndex > this.data.size - 1) {
+                    preIndex = this.data.size - 1
+                }
+                if (nextIndex < 0) {
+                    nextIndex = 0
+                }
+                if (nextIndex > this.data.size - 1) {
+                    nextIndex = this.data.size - 1
+                }
+            })
         }
     }
 }

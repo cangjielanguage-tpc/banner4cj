@@ -1,7 +1,7 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package cjtpc_banner
+package cjbanner
 
 import ohos.image.*
 import ohos.state_macro_manage.*
@@ -15,7 +15,7 @@ public class IndicatorConfig {
     @Publish
     var indicatorSize: Int64 = 3
     @Publish
-    var currentPosition: Int64 = 0
+    var currentPosition: Int32 = 0
     @Publish
     var indicatorSpace: Float64 = BannerConfig.INDICATOR_SPACE
     @Publish
@@ -31,7 +31,7 @@ public class IndicatorConfig {
     @Publish
     var height: Float64 = BannerConfig.INDICATOR_HEIGHT
 
-    public func initData(indicatorSize: Int64, currentPosition: Int64, selectedColor: Color, normalColor: Color): IndicatorConfig {
+    public func initData(indicatorSize: Int64, currentPosition: Int32, selectedColor: Color, normalColor: Color): IndicatorConfig {
         this.indicatorSize = indicatorSize
         this.currentPosition = currentPosition
         this.selectedColor = selectedColor
@@ -71,11 +71,11 @@ public class IndicatorConfig {
         this.indicatorSpace = indicatorSpace
     }
 
-    public func getCurrentPosition(): Int64 {
+    public func getCurrentPosition(): Int32 {
         return this.currentPosition
     }
 
-    public func setCurrentPosition(currentPosition: Int64) {
+    public func setCurrentPosition(currentPosition: Int32) {
         this.currentPosition = currentPosition
     }
 

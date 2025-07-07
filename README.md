@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.13-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.53.20-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-NA-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -270,9 +270,9 @@ class BannerSamplePage {
 ## 约束与限制
 在下述版本验证通过：
 
-    DevEco Studio NEXT Developer Beta2(5.0.3.910) 
-    Cangjie Support Plugin 5.0.3.906
-    Cangjie Compiler: 0.53.13 (cjnative)
+    DevEco Studio NEXT Developer Beta2(5.0.13.200) 
+    Cangjie Support Plugin 5.0.13.200
+    Cangjie Compiler: 0.53.20 (cjnative)
 
 ## 开源协议
 

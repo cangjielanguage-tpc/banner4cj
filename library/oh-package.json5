@@ -1,9 +1,9 @@
 {
-  "name": "@cjtpc/banner",
+  "name": "@cangjie-tpc/banner",
   "version": "1.0.0",
   "description": "广告图片轮播控件",
   "main": "",
-  "author": "",
+  "author": "cangjie-tpc",
   "license": "Apache License 2.0",
   "dependencies": {
   }
