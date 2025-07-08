@@ -1,9 +1,11 @@
 {
   "module": {
-    "name": "banner",
+    "name": "library",
     "type": "har",
     "deviceTypes": [
-      "default"
+      "default",
+      "tablet",
+      "2in1"
     ]
   }
 }

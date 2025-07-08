@@ -3,11 +3,15 @@
  */
 package ohos_app_cangjie_entry
 
+import kit.UIKit.*
+import kit.LocalizationKit.*
 import ohos.state_macro_manage.*
 import cjbanner.*
 import cjbanner.indicator.CircleIndicator
 import ohos.router.Router
 import ohos.hilog.Hilog
+import cjbanner.config.IndicatorConfig
+
 
 @Entry
 @Component
@@ -31,7 +35,7 @@ class BannerSamplePage {
 
     var indicatorConfig: IndicatorConfig = IndicatorConfig().initData(10, 0, Color(0x5CB85C), Color(0xFFFFFF))
 
-    var IMAGE_RESOURCES: Array<CJResource> = [@r(app.media.jpg1), @r(app.media.jpg2), @r(app.media.png3),
+    var IMAGE_RESOURCES: Array<AppResource> = [@r(app.media.jpg1), @r(app.media.jpg2), @r(app.media.png3),
         @r(app.media.webp5)]
 
     @State
@@ -137,7 +141,7 @@ class BannerSamplePage {
                     Flex(
                         FlexParams(direction: FlexDirection.RowReverse, justifyContent: FlexAlign.Start,
                         alignItems: ItemAlign.Center)) {
-                        
+
                     }.width(100.percent).height(40).position(x: 0, y: 200)
                 }.width(100.percent).height(240)
 

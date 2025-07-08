@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package cjbanner
+package cjbanner.config
 
 import ohos.image.*
 import ohos.state_macro_manage.*

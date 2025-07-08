@@ -6,15 +6,23 @@ package cjbanner.indicator
 import ohos.state_macro_manage.*
 import std.math.*
 import ohos.hilog.*
-import cjbanner.IndicatorConfig
+import cjbanner.config.IndicatorConfig
 
 @Component
-public class RoundLinesIndicator {
+public class PixelMapIndicator {
     private var settings: RenderingContextSettings = RenderingContextSettings(antialias: true)
     private var context2D: CanvasRenderingContext2D = CanvasRenderingContext2D(this.settings)
     @Watch[watchIndicatorConfig]
     @Link
     var indicatorConfig: IndicatorConfig
+
+    func watchIndicatorConfig() {
+        this.calculateCompWH()
+    }
+
+    public override func aboutToAppear() {
+        this.calculateCompWH()
+    }
 
     var undefinedFunction: ?() -> Unit = None
     private var canvasHasReady: Bool = false
@@ -29,14 +37,6 @@ public class RoundLinesIndicator {
 
     var lastCompWidth: Float64 = 0.0
     var lastCompHeight: Float64 = 0.0
-
-    func watchIndicatorConfig() {
-        this.calculateCompWH()
-    }
-
-    public override func aboutToAppear() {
-        this.calculateCompWH()
-    }
 
     func build() {
         Canvas(this.context2D).onReady(
@@ -53,9 +53,6 @@ public class RoundLinesIndicator {
                 oldValue, newValue =>
                 this.currentWidth = newValue.width
                 this.currentHeight = newValue.height
-                Hilog.debug(0x00, "RectFIndicator",
-                    "dodo onAreaChange  this.currentWidth=${this.currentWidth}   this.currentHeight=${ this.currentHeight}"
-                )
                 this.drawIndicatorExecute()
             }
         ).width(this.compWidth).height(this.compHeight)
@@ -63,8 +60,16 @@ public class RoundLinesIndicator {
 
     // 计算组件宽高
     func calculateCompWH() {
-        this.compWidth = this.indicatorConfig.getSelectedWidth() * Float64(this.indicatorConfig.indicatorSize)
-        this.compHeight = this.indicatorConfig.getHeight()
+        let mNormalRadius = this.indicatorConfig.getNormalWidth()
+        let mSelectedRadius = this.indicatorConfig.getSelectedWidth()
+        //考虑当 选中和默认 的大小不一样的情况
+        let calculateHeight:Float64 = this.indicatorConfig.getHeight()
+        //间距*（总数-1）+选中宽度+默认宽度*（总数-1）
+        let width = this.indicatorConfig.getIndicatorSpace() + Float64(this.indicatorConfig.getIndicatorSize() - 1) *
+            this.indicatorConfig.getIndicatorSpace() + this.indicatorConfig.getSelectedWidth() +
+            this.indicatorConfig.getNormalWidth() * Float64(this.indicatorConfig.getIndicatorSize() - 1)
+        this.compWidth = width
+        this.compHeight = calculateHeight
 
         if (this.compWidth == this.lastCompWidth && this.compHeight == this.lastCompHeight) {
             this.drawIndicatorExecute()
@@ -72,8 +77,9 @@ public class RoundLinesIndicator {
 
         this.lastCompHeight = this.compHeight
         this.lastCompWidth = this.compWidth
-        Hilog.debug(0x00, "RectFIndicator",
-            "dodo onAreaChange  this.compWidth=${this.compWidth} this.compHeight=${this.compHeight}")
+
+        Hilog.debug(0x0000, "PixelMapIndicator",
+            "dodo onAreaChange  this.compWidth=${this.compWidth}   this.compHeight=${this.compHeight}")
     }
 
     /**
@@ -91,7 +97,7 @@ public class RoundLinesIndicator {
         }
     }
 
-    func drawIndicatorExecute() {
+    func drawIndicatorExecute(): Unit {
         this.runNextFunction(drawIndicator)
     }
 
@@ -102,47 +108,22 @@ public class RoundLinesIndicator {
         if (count <= 1) {
             return
         }
-
-        this.context2D.beginPath()
-        this.context2D.fillStyle(this.indicatorConfig.getNormalColor())
-        var rectF = Rect(0.0, 0.0, this.currentWidth, this.currentHeight)
-        this.drawRoundedRect(rectF, this.indicatorConfig.getRadius(), this.context2D)
-        this.context2D.fill()
-
-        let left = 0
+        var left: Float64 = this.indicatorConfig.getIndicatorSpace() / 2.0
         for (i in 0..count) {
-            let color = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
-                this.indicatorConfig.getSelectedColor()
+            let indicatorWidth = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
+                this.indicatorConfig.getSelectedWidth()
             } else {
-                this.indicatorConfig.getNormalColor()
+                this.indicatorConfig.getNormalWidth()
+            }
+            let height = this.indicatorConfig.getHeight()
+            let pixelMap = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
+                this.indicatorConfig.getSelectPixelMap().getOrThrow()
+            } else {
+                this.indicatorConfig.getNormalPixelMap().getOrThrow()
             }
 
-            this.context2D.beginPath()
-            this.context2D.fillStyle(this.indicatorConfig.getSelectedColor())
-            var left = Float64(this.indicatorConfig.getCurrentPosition()) * this.indicatorConfig.getSelectedWidth()
-            let rectF = Rect(Float64(left), 0.0, Float64(this.indicatorConfig.getSelectedWidth()),
-                Float64(this.indicatorConfig.getHeight()))
-            this.drawRoundedRect(rectF, this.indicatorConfig.getRadius(), this.context2D)
-
-            this.context2D.fill()
+            this.context2D.drawImage(pixelMap, left, 0.0, indicatorWidth, height)
+            left = left + indicatorWidth + this.indicatorConfig.getIndicatorSpace()
         }
-    }
-
-    func drawRoundedRect(rect: Rect, r: Float64, ctx: CanvasRenderingContext2D) {
-        let ptA = Point(rect.x + r, rect.y)
-        let ptB = Point(rect.x + rect.width, rect.y)
-        let ptC = Point(rect.x + rect.width, rect.y + rect.height)
-        let ptD = Point(rect.x, rect.y + rect.height)
-        let ptE = Point(rect.x, rect.y)
-
-        ctx.beginPath()
-
-        ctx.moveTo(ptA.x, ptA.y)
-        ctx.arcTo(ptB.x, ptB.y, ptC.x, ptC.y, r)
-        ctx.arcTo(ptC.x, ptC.y, ptD.x, ptD.y, r)
-        ctx.arcTo(ptD.x, ptD.y, ptE.x, ptE.y, r)
-        ctx.arcTo(ptE.x, ptE.y, ptA.x, ptA.y, r)
-
-        ctx.stroke()
     }
 }

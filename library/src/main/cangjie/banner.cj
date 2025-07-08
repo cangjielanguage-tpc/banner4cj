@@ -11,24 +11,25 @@ import ohos.state_macro_manage.*
 import std.math.*
 import std.collection.*
 import ohos.hilog.*
+import cjbanner.transformer.*
 
 /**
  * Created on 2024/10/7
  */
 public class BannerMargin {
-    var left: Float64
-    var right: Float64
+    var left: Float32
+    var right: Float32
 
-    public init(left: Float64, right: Float64) {
+    public init(left: Float32, right: Float32) {
         this.left = left
         this.right = right
     }
 }
 
 public class AnimatedConfig {
-    var AlphaPage_minAlpha: ?Float64 // 透明度
-    var DepthPage_minScale: ?Float64 // 叠层
-    var MZScaleIn_minScale: ?Float64 // 魅族效果 通常配合画廊
+    var AlphaPage_minAlpha: ?Float32 // 透明度
+    var DepthPage_minScale: ?Float32 // 叠层
+    var MZScaleIn_minScale: ?Float32 // 魅族效果 通常配合画廊
     var RotateDownPage_maxRotate: ?Int64 // 圆形旋转翻页 中心点在下方
     var RotateUpPage_maxRotate: ?Int64 // 圆形旋转翻页 中心点在上方
     var RotateY_maxRotate: ?Int64 // 3D旋转翻页 旋转轴Y
@@ -36,7 +37,7 @@ public class AnimatedConfig {
     var ZoomOutPage_minScale: ?Int64 // 缩放alpha进入
     var ZoomOutPage_minAlpha: ?Int64 // 缩放alpha进入
 
-    public init(AlphaPage_minAlpha: Float64, DepthPage_minScale: Float64, MZScaleIn_minScale: Float64,
+    public init(AlphaPage_minAlpha: Float32, DepthPage_minScale: Float32, MZScaleIn_minScale: Float32,
         RotateDownPage_maxRotate: Int64, RotateUpPage_maxRotate: Int64, RotateY_maxRotate: Int64,
         ScaleIn_minScale: Int64, ZoomOutPage_minScale: Int64, ZoomOutPage_minAlpha: Int64) {
         this.AlphaPage_minAlpha = AlphaPage_minAlpha
@@ -88,9 +89,9 @@ public class Banner {
     var currentPosition: UInt32 = 0 // banner的起始位置
 
     @State
-    var swiperWidth: Float64 = 0.0
+    var swiperWidth: Float32 = 0.0
     @State
-    var swiperHeight: Float64 = 0.0
+    var swiperHeight: Float32 = 0.0
     @State
     var transforms: ObservedArrayList<TransformInfo> = ObservedArrayList<TransformInfo>() // 当前页面的信息传递
 
@@ -124,14 +125,14 @@ public class Banner {
 
     func resolveBoundValue() {
         // bannerMargin 边界值处理
-        var targetLength: Float64 = 0.0
+        var targetLength: Float32 = 0.0
         if (this.vertical) {
             targetLength = this.swiperHeight
         } else {
             targetLength = this.swiperWidth
         }
-        let minValue = 0.0
-        let maxValue = Float64(targetLength) * 0.3
+        let minValue:Float32 = 0.0
+        let maxValue = targetLength * 0.3
         if (this.bannerMargin.left < minValue) {
             this.bannerMargin.left = minValue
         } else if (this.bannerMargin.left >= maxValue) {
@@ -217,8 +218,8 @@ public class Banner {
             .loop(this.loop)
             .onAreaChange({
                 oldValue, newValue =>
-                this.swiperWidth = newValue.width
-                this.swiperHeight = newValue.height
+                this.swiperWidth = Float32(newValue.width)
+                this.swiperHeight = Float32(newValue.height)
                 this.resolveBoundValue()
                 })
             .onChange({index =>
