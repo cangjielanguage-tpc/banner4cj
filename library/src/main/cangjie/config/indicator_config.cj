@@ -31,13 +31,13 @@ public class IndicatorConfig {
     @Publish
     var height: Float64 = BannerConfig.INDICATOR_HEIGHT
 
-    public func initData(indicatorSize: Int64, currentPosition: Int32, selectedColor: Color, normalColor: Color): IndicatorConfig {
-        this.indicatorSize = indicatorSize
-        this.currentPosition = currentPosition
-        this.selectedColor = selectedColor
-        this.normalColor = normalColor
-        return this
-    }
+//    public func initData(indicatorSize: Int64, currentPosition: Int32, selectedColor: Color, normalColor: Color): IndicatorConfig {
+//        this.indicatorSize = indicatorSize
+//        this.currentPosition = currentPosition
+//        this.selectedColor = selectedColor
+//        this.normalColor = normalColor
+//        return this
+//    }
 
     public func getIndicatorSize(): Int64 {
         return this.indicatorSize

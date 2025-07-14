@@ -20,9 +20,21 @@ public class BannerMargin {
     var left: Float32
     var right: Float32
 
-    public init(left: Float32, right: Float32) {
+    public init(left!: Float32, right!: Float32) {
         this.left = left
         this.right = right
+    }
+}
+
+public class SwiperIndicator {
+//    var dot: ?DotIndicator = Option<DotIndicator>.None
+//    var dig: ?DigitIndicator = Option<DigitIndicator>.None
+    var bool:Bool =false
+
+    public init(/*dot!: DotIndicator, dig!: DigitIndicator, */ bool!: Bool) {
+//        this.dot = dot
+//        this.dig = dig
+        this.bool = bool
     }
 }
 
@@ -117,7 +129,7 @@ public class Banner {
     @State
     var disableSwipe: Bool = false
     @State
-    var bannerMargin: BannerMargin = BannerMargin(0.0, 0.0) // 水平是左右的margin,垂直为上下的margin
+    var bannerMargin: BannerMargin = BannerMargin(left:0.0, right:0.0) // 水平是左右的margin,垂直为上下的margin
     @State
     var animatedEnum: Int64 = 0 // 动画效果
     @State

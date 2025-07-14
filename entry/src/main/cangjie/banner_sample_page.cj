@@ -33,7 +33,7 @@ class BannerSamplePage {
         ]
     )
 
-    var indicatorConfig: IndicatorConfig = IndicatorConfig().initData(10, 0, Color(0x5CB85C), Color(0xFFFFFF))
+    var indicatorConfig: IndicatorConfig = IndicatorConfig(indicatorSize:10,currentPosition:0, selectedColor:Color(0x5CB85C), normalColor:Color.WHITE)
 
     var IMAGE_RESOURCES: Array<AppResource> = [@r(app.media.jpg1), @r(app.media.jpg2), @r(app.media.png3),
         @r(app.media.webp5)]
@@ -60,7 +60,7 @@ class BannerSamplePage {
     var duration: UInt32 = 800 // 子组件切换动画时长
 
     @State
-    var bannerMargin: BannerMargin = BannerMargin(40.0, 40.0) // 水平是左右的margin,垂直为上下的margin
+    var bannerMargin: BannerMargin = BannerMargin(left: 40.0, right: 40.0) // 水平是左右的margin,垂直为上下的margin
 
 
     func onChangeIndex(index: Int32) {

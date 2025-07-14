@@ -18,8 +18,8 @@ public class BannerOptions {
     var curve: Curve = Curve.Linear // 动画曲率
     var disableSwipe: Bool = false // 禁止触摸
 
-    var bannerMargin: ?BannerMargin = BannerMargin(0.0, 0.0) // 水平是左右的margin,垂直为上下的margin
-    var animatedEnum: Int64 // 动画效果
+    var bannerMargin: ?BannerMargin = BannerMargin(left:0.0, right:0.0) // 水平是左右的margin,垂直为上下的margin
+    var animatedEnum: Int64 = 0 // 动画效果
     var animatedConfig: ?AnimatedConfig = None
 
     public var onChange: (index: Int32) -> Unit
@@ -37,6 +37,11 @@ public class BannerOptions {
         this.curve = curve
         this.bannerMargin = bannerMargin
         this.animatedEnum = animatedEnum
+        this.onChange = onChange
+    }
+
+    public init(controller!: SwiperController,onChange!: (Int32) -> Unit) {
+        this.controller = controller
         this.onChange = onChange
     }
 
