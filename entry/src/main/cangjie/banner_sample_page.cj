@@ -12,7 +12,6 @@ import ohos.router.Router
 import ohos.hilog.Hilog
 import cjbanner.config.IndicatorConfig
 
-
 @Entry
 @Component
 class BannerSamplePage {
@@ -33,7 +32,8 @@ class BannerSamplePage {
         ]
     )
 
-    var indicatorConfig: IndicatorConfig = IndicatorConfig(indicatorSize:10,currentPosition:0, selectedColor:Color(0x5CB85C), normalColor:Color.WHITE)
+    var indicatorConfig: IndicatorConfig = IndicatorConfig(indicatorSize: 10, currentPosition: 0,
+        selectedColor: Color(0x5CB85C), normalColor: Color.WHITE)
 
     var IMAGE_RESOURCES: Array<AppResource> = [@r(app.media.jpg1), @r(app.media.jpg2), @r(app.media.png3),
         @r(app.media.webp5)]
@@ -60,22 +60,33 @@ class BannerSamplePage {
     var duration: UInt32 = 800 // 子组件切换动画时长
 
     @State
-    var bannerMargin: BannerMargin = BannerMargin(left: 40.0, right: 40.0) // 水平是左右的margin,垂直为上下的margin
+    var animatedConfig: ?AnimatedConfig = Option<AnimatedConfig>.None
 
+    @State
+    var bannerMargin: BannerMargin = BannerMargin(left: 40.0, right: 40.0) // 水平是左右的margin,垂直为上下的margin
 
     func onChangeIndex(index: Int32) {
         this.itemIndex = index + 1
         this.indicatorConfig.setCurrentPosition(index)
     }
 
-    func setBannerOptions():BannerOptions {
-        return BannerOptions(this.swiperController, this.autoPlay, this.interval, false, this.loop, this.duration,
-            this.vertical, Curve.Linear, this.bannerMargin, 8, onChangeIndex)
+    func onGestureSwipe(index: Int64, extraInfo: SwiperAnimationEvent) {
     }
 
-    func setTouTiaoBannerOptions():BannerOptions {
-        return BannerOptions(this.touTiaoSwiperController, true, 3000, false, true, 800,
-            true, Curve.Linear, this.bannerMargin, 8, onChangeIndex)
+    func onAnimationStart(index: Int64, targetIndex: Int64, extraInfo: SwiperAnimationEvent) {
+    }
+
+    func onAnimationEnd(index: Int64, extraInfo: SwiperAnimationEvent) {
+    }
+
+    func setBannerOptions(): BannerOptions {
+        return BannerOptions(this.swiperController, this.autoPlay, this.interval, false, this.loop, this.duration,
+            this.vertical, Curve.Linear, this.bannerMargin, 8, this.animatedConfig, onChangeIndex, onGestureSwipe, onAnimationStart, onAnimationEnd)
+    }
+
+    func setTouTiaoBannerOptions(): BannerOptions {
+        return BannerOptions(this.touTiaoSwiperController, true, 3000, false, true, 800, true, Curve.Linear,
+            this.bannerMargin, 8, this.animatedConfig, onChangeIndex, onGestureSwipe, onAnimationStart, onAnimationEnd)
     }
 
     public override func aboutToAppear() {
@@ -85,7 +96,7 @@ class BannerSamplePage {
     func createNewDataList() {
         let list = ObservedArrayList<BannerBean>()
         for (i in 0..bannerSize) {
-            list.append(BannerBean(IMAGE_RESOURCES[i % 4], "", "数字：${i+1}", 3))
+            list.append(BannerBean(IMAGE_RESOURCES[i % 4], "", "数字：${i + 1}", 3))
         }
         this.data.set(list)
         this.indicatorConfig.setIndicatorSize(this.data.size)
@@ -96,34 +107,26 @@ class BannerSamplePage {
     @Builder
     func bannerContent(data: ObservedArrayList<BannerBean>, index: Int64) {
         Stack(Alignment.Center) {
-            Image(IMAGE_RESOURCES[index % this.IMAGE_RESOURCES.size]).objectFit(ImageFit.Fill).width(100.percent).height(
-                100.percent)
-            Flex(FlexParams(direction: FlexDirection.Row, justifyContent: FlexAlign.Start, alignItems: ItemAlign.Center)
-            ) {
-                Text("这是第${index+1}个页面，用户数据为：${data[index].title}").fontColor(Color.WHITE)
+            Image(IMAGE_RESOURCES[index % this.IMAGE_RESOURCES.size])
+                .objectFit(ImageFit.Fill)
+                .width(100.percent)
+                .height(100.percent)
+            Flex(FlexParams(direction: FlexDirection.Row, justifyContent: FlexAlign.Start, alignItems: ItemAlign.Center)) {
+                Text("这是第${index + 1}个页面，用户数据为：${data[index].title}").fontColor(Color.WHITE)
             }.position(x: 0, y: 200).height(40).width(100.percent).backgroundColor(Color(0x44000000))
         }.width(100.percent).height(240)
     }
 
     @Builder
     func bannerContent2(data: ObservedArrayList<BannerBean>, index: Int64) {
-        Column(){
-             Text(data[index].title).fontSize(30).fontColor(0x222222)
-               Row(){
-                 Text(VIEW_TYPE_NAME[data[index].viewType % this.VIEW_TYPE_NAME.size])
-                   .fontColor(0x5CB85C)
-                   .fontSize(8)
-                 Text('2020年1月23日').fontSize(22).margin(left:20)
-               }
-              .margin(top:20)
-        }
-        .alignItems(HorizontalAlign.Start)
-        .justifyContent(FlexAlign.Start)
-        .width(100.percent)
-        .height(80)
+        Column() {
+            Text(data[index].title).fontSize(30).fontColor(0x222222)
+            Row() {
+                Text(VIEW_TYPE_NAME[data[index].viewType % this.VIEW_TYPE_NAME.size]).fontColor(0x5CB85C).fontSize(8)
+                Text('2020年1月23日').fontSize(22).margin(left: 20)
+            }.margin(top: 20)
+        }.alignItems(HorizontalAlign.Start).justifyContent(FlexAlign.Start).width(100.percent).height(80)
     }
-
-
 
     func build() {
         Scroll() {
@@ -140,14 +143,14 @@ class BannerSamplePage {
 
                     Flex(
                         FlexParams(direction: FlexDirection.RowReverse, justifyContent: FlexAlign.Start,
-                        alignItems: ItemAlign.Center)) {
-
+                            alignItems: ItemAlign.Center)) {
+                        
                     }.width(100.percent).height(40).position(x: 0, y: 200)
                 }.width(100.percent).height(240)
 
                 Flex(
                     FlexParams(direction: FlexDirection.RowReverse, justifyContent: FlexAlign.Start,
-                    alignItems: ItemAlign.Center)) {
+                        alignItems: ItemAlign.Center)) {
                     Text("${(this.itemIndex)}/${this.data.size}").fontColor(Color.WHITE).margin(left: 20, right: 40)
 
                     CircleIndicator(indicatorConfig: this.indicatorConfig)

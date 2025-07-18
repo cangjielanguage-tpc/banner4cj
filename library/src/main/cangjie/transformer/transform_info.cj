@@ -26,8 +26,8 @@ public class TransformInfo {
 
     public let transformType: TransformType
 
-    public init(pageWidth: Float32, pageHeight: Float32, currentOffset: Int64, targetOffset: Int64, startIndex: Int64,
-        targetIndex: Int64, targetPreIndex: Int64, targetNextIndex: Int64, transformType: TransformType, bannerDuration:Int32, bannerCurve: Curve) {
+    public init(pageWidth!: Float32, pageHeight!: Float32, currentOffset!: Int64, targetOffset!: Int64, startIndex!: Int64,
+        targetIndex!: Int64, targetPreIndex!: Int64, targetNextIndex!: Int64, transformType!: TransformType, bannerDuration!:Int32, bannerCurve!: Curve) {
         this.pageWidth = pageWidth
         this.pageHeight = pageHeight
         this.currentOffset = currentOffset

@@ -3,6 +3,8 @@
  */
 package ohos_app_cangjie_entry
 
+import ohos.base.*
+import ohos.component.*
 import kit.UIKit.*
 import ohos.state_macro_manage.*
 import kit.LocalizationKit.*
@@ -45,7 +47,8 @@ class IndicatorConfigPage {
     //    @State
     //    var bannerOptions: BannerOptions = BannerOptions(controller: swiperController, onChange: onChangeIndex)
     @State
-    var bannerSize: Int64 = 10;
+    var bannerSize: Int64 = 10
+
     //    @State
     //    var contextNode1: ?ComponentContent<paramsType>
     //    @State
@@ -54,12 +57,14 @@ class IndicatorConfigPage {
     //    var contextNode3: ?ComponentContent<paramsType>
     //    @State
     //    var contextNode4: ?ComponentContent<paramsType>
+
     var controller: TextAreaController = TextAreaController()
     @State
     var autoPlay: Bool = false // 自定播放
 
-    //        var doIndicator: DotIndicator = Indicator.dot();
-    //    var digitIndicator: DigitIndicator = Indicator.digit();
+    var doIndicator: DotIndicator = Indicator.dot()
+    var digitIndicator: DigitIndicator = Indicator.digit()
+
     @State
     var indicator: SwiperIndicator = SwiperIndicator(bool: false) // 系统的指示器配置 不启用设置false
 
@@ -77,12 +82,25 @@ class IndicatorConfigPage {
     var animatedEnum: Int64 = 0 // 动画效果
     var animatedSelect: Int64 = 0
 
+    @State
+    var animatedConfig: ?AnimatedConfig = Option<AnimatedConfig>.None
+
     var IMAGE_RESOURCES: Array<AppResource> = [@r(app.media.jpg1), @r(app.media.jpg2), @r(app.media.png3),
         @r(app.media.webp5)]
 
+    func onGestureSwipe(index: Int64, extraInfo: SwiperAnimationEvent) {
+    }
+
+    func onAnimationStart(index: Int64, targetIndex: Int64, extraInfo: SwiperAnimationEvent) {
+    }
+
+    func onAnimationEnd(index: Int64, extraInfo: SwiperAnimationEvent) {
+    }
+
     func setBannerOptions(): BannerOptions {
         return BannerOptions(this.swiperController, this.autoPlay, this.interval, false, this.loop, this.duration,
-            this.vertical, Curve.Linear, this.bannerMargin, 8, onChangeIndex)
+            this.vertical, Curve.Linear, this.bannerMargin, 8, this.animatedConfig, onChangeIndex, onGestureSwipe,
+            onAnimationStart, onAnimationEnd)
     }
 
     func onChangeIndex(index: Int32) {
@@ -300,27 +318,21 @@ class IndicatorConfigPage {
         var setIndicator: SwiperIndicator = SwiperIndicator(bool: false)
         if (this.indicatorSelect == 0 || this.indicatorSelect == 1) {
             if (this.indicatorSelect == 0) {
-                this.indicator = SwiperIndicator(bool: false)
+                this.indicator = SwiperIndicator(dot: Option<DotIndicator>.None, dig: Option<DigitIndicator>.None,
+                    bool: false)
             } else if (this.indicatorSelect == 1) {
-                this.indicator = SwiperIndicator(bool: true)
+                this.indicator = SwiperIndicator(dot: Option<DotIndicator>.None, dig: Option<DigitIndicator>.None,
+                    bool: true)
             }
             setIndicator = this.indicator
         }
-        //        if (this.indicatorSelect == 2) {
-        //          setIndicator =
-        //            {
-        //              bool: true,
-        //              dot: this.doIndicator
-        //            }
-        //        }
-        //
-        //        if (this.indicatorSelect == 3) {
-        //          setIndicator =
-        //            {
-        //              bool: true,
-        //              dig: this.digitIndicator
-        //            }
-        //        }
+        if (this.indicatorSelect == 2) {
+            setIndicator = SwiperIndicator(dot: this.doIndicator, dig:  this.digitIndicator, bool: true)
+        }
+
+        if (this.indicatorSelect == 3) {
+            setIndicator = SwiperIndicator(dot: this.doIndicator, dig: this.digitIndicator, bool: true)
+        }
     }
 
     func build() {
@@ -422,8 +434,7 @@ class IndicatorConfigPage {
                 }
 
                 Button("点击系统indicator设置").onClick() {
-                    =>
-                        dialogController.`open`()
+                    => dialogController.`open`()
                 }
             }
         }

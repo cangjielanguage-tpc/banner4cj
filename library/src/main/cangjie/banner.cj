@@ -27,13 +27,17 @@ public class BannerMargin {
 }
 
 public class SwiperIndicator {
-//    var dot: ?DotIndicator = Option<DotIndicator>.None
-//    var dig: ?DigitIndicator = Option<DigitIndicator>.None
-    var bool:Bool =false
+    var dot: ?DotIndicator = Option<DotIndicator>.None
+    var dig: ?DigitIndicator = Option<DigitIndicator>.None
+    var bool: Bool = false
 
-    public init(/*dot!: DotIndicator, dig!: DigitIndicator, */ bool!: Bool) {
-//        this.dot = dot
-//        this.dig = dig
+    public init(bool!: Bool) {
+        this.bool = bool
+    }
+
+    public init(dot!: ?DotIndicator, dig!: ?DigitIndicator, bool!: Bool) {
+        this.dot = dot
+        this.dig = dig
         this.bool = bool
     }
 }
@@ -45,13 +49,13 @@ public class AnimatedConfig {
     var RotateDownPage_maxRotate: ?Int64 // 圆形旋转翻页 中心点在下方
     var RotateUpPage_maxRotate: ?Int64 // 圆形旋转翻页 中心点在上方
     var RotateY_maxRotate: ?Int64 // 3D旋转翻页 旋转轴Y
-    var ScaleIn_minScale: ?Int64 // 缩放进入
-    var ZoomOutPage_minScale: ?Int64 // 缩放alpha进入
-    var ZoomOutPage_minAlpha: ?Int64 // 缩放alpha进入
+    var ScaleIn_minScale: ?Float32 // 缩放进入
+    var ZoomOutPage_minScale: ?Float32 // 缩放alpha进入
+    var ZoomOutPage_minAlpha: ?Float32 // 缩放alpha进入
 
-    public init(AlphaPage_minAlpha: Float32, DepthPage_minScale: Float32, MZScaleIn_minScale: Float32,
-        RotateDownPage_maxRotate: Int64, RotateUpPage_maxRotate: Int64, RotateY_maxRotate: Int64,
-        ScaleIn_minScale: Int64, ZoomOutPage_minScale: Int64, ZoomOutPage_minAlpha: Int64) {
+    public init(AlphaPage_minAlpha!: Float32, DepthPage_minScale!: Float32, MZScaleIn_minScale!: Float32,
+        RotateDownPage_maxRotate!: Int64, RotateUpPage_maxRotate!: Int64, RotateY_maxRotate!: Int64,
+        ScaleIn_minScale!: Float32, ZoomOutPage_minScale!: Float32, ZoomOutPage_minAlpha!: Float32) {
         this.AlphaPage_minAlpha = AlphaPage_minAlpha
         this.DepthPage_minScale = DepthPage_minScale
         this.MZScaleIn_minScale = MZScaleIn_minScale
@@ -129,11 +133,13 @@ public class Banner {
     @State
     var disableSwipe: Bool = false
     @State
-    var bannerMargin: BannerMargin = BannerMargin(left:0.0, right:0.0) // 水平是左右的margin,垂直为上下的margin
+    var bannerMargin: BannerMargin = BannerMargin(left: 0.0, right: 0.0) // 水平是左右的margin,垂直为上下的margin
     @State
     var animatedEnum: Int64 = 0 // 动画效果
     @State
-    var animatedConfig: AnimatedConfig = AnimatedConfig(0.0, 0.0, 0.0, 0, 0, 0, 0, 0, 0)
+    var animatedConfig: AnimatedConfig = AnimatedConfig(AlphaPage_minAlpha: 0.0, DepthPage_minScale: 0.0,
+        MZScaleIn_minScale: 0.0, RotateDownPage_maxRotate: 0, RotateUpPage_maxRotate: 0, RotateY_maxRotate: 0,
+        ScaleIn_minScale: 0.0, ZoomOutPage_minScale: 0.0, ZoomOutPage_minAlpha: 0.0)
 
     func resolveBoundValue() {
         // bannerMargin 边界值处理
@@ -143,7 +149,7 @@ public class Banner {
         } else {
             targetLength = this.swiperWidth
         }
-        let minValue:Float32 = 0.0
+        let minValue: Float32 = 0.0
         let maxValue = targetLength * 0.3
         if (this.bannerMargin.left < minValue) {
             this.bannerMargin.left = minValue
@@ -165,12 +171,12 @@ public class Banner {
         } else {
             false
         }
-        this.interval=if (let Some(v) <- this.bannerOptions.interval) {
+        this.interval = if (let Some(v) <- this.bannerOptions.interval) {
             v
         } else {
             3000
         }
-        this.indicator=this.bannerOptions.indicator
+        this.indicator = this.bannerOptions.indicator
         this.loop = this.bannerOptions.loop
         this.duration = this.bannerOptions.duration
         this.vertical = this.bannerOptions.vertical
@@ -180,11 +186,23 @@ public class Banner {
         this.animatedConfig = if (let Some(v) <- this.bannerOptions.animatedConfig) {
             v
         } else {
-           AnimatedConfig(0.0, 0.0, 0.0, 0, 0, 0, 0, 0, 0)
+            AnimatedConfig(AlphaPage_minAlpha: 0.0, DepthPage_minScale: 0.0,
+        MZScaleIn_minScale: 0.0, RotateDownPage_maxRotate: 0, RotateUpPage_maxRotate: 0, RotateY_maxRotate: 0,
+        ScaleIn_minScale: 0.0, ZoomOutPage_minScale: 0.0, ZoomOutPage_minAlpha: 0.0)
         }
     }
 
     func userBannerData() {
+        let emptyTransforms = TransformInfo(pageWidth: 0.0, pageHeight: 0.0, currentOffset: 0, targetOffset: 0,
+            startIndex: 0, targetIndex: 0, targetPreIndex: 0, targetNextIndex: 0, transformType: TransformType.ANIMATE,
+            bannerDuration: 0, bannerCurve: Curve.Ease)
+        let tempTransforms: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
+        for (i in 0..10) {
+            tempTransforms.add(emptyTransforms)
+        }
+
+        // 重置状态
+        this.transforms.set(tempTransforms)
     }
 
     public override func aboutToAppear() {
@@ -207,43 +225,81 @@ public class Banner {
     func build() {
         Column() {
             Swiper(this.swiperController) {
-                ForEach(this.data,itemGeneratorFunc: {
-                        element: BannerBean, index: Int64 =>
-                            TransformerBanner(data:this.data,
-                                index: index,
-                                verticalMode:this.vertical,
-                                bannerPreMargin:this.bannerMargin,
-                                supportAnimatedEnum:this.animatedEnum,
-                                transforms:this.transforms,
-                                bannerContent:this.bannerContent,
-                                animatedConfig:this.animatedConfig)
+                ForEach(this.data,
+                    itemGeneratorFunc: {
+                        element: BannerBean, index: Int64 => TransformerBanner(data: this.data, index: index,
+                            verticalMode: this.vertical, bannerPreMargin: this.bannerMargin,
+                            supportAnimatedEnum: this.animatedEnum, transforms: this.transforms,
+                            bannerContent: this.bannerContent, animatedConfig: this.animatedConfig)
                     })
-            }.index(this.currentPosition)
-            .autoPlay(this.autoPlay)
-            .vertical(this.vertical)
-            .disableSwipe(this.disableSwipe)
-            .curve(this.curve)
-            .duration(this.duration)
-            // 优先考虑bool为false不设置情况, 如果bool设置true, 没有设置dot和dig则为bool值, bool设置了并且设置了dot或者dig以具体设置为准
-            .indicator(this.indicator)
-            .interval(this.interval)
-            .loop(this.loop)
-            .onAreaChange({
-                oldValue, newValue =>
-                this.swiperWidth = Float32(newValue.width)
-                this.swiperHeight = Float32(newValue.height)
-                this.resolveBoundValue()
-                })
-            .onChange({index =>
-                this.bannerOptions.onChange(index)
-                match (animatedEnum) {
-                    case 7 =>
+            }
+                .index(this.currentPosition)
+                .autoPlay(this.autoPlay)
+                .vertical(this.vertical)
+                .disableSwipe(this.disableSwipe)
+                .curve(this.curve)
+                .duration(this.duration)
+                // 优先考虑bool为false不设置情况, 如果bool设置true, 没有设置dot和dig则为bool值, bool设置了并且设置了dot或者dig以具体设置为准
+                .indicator(this.indicator)
+                .interval(this.interval)
+                .loop(this.loop)
+                .onAreaChange(
+                    {
+                        oldValue, newValue =>
+                        this.swiperWidth = Float32(newValue.width)
+                        this.swiperHeight = Float32(newValue.height)
+                        this.resolveBoundValue()
+                    }
+                )
+                .onChange(
+                    {
+                        index =>
+                        this.bannerOptions.onChange(index)
+                        match (animatedEnum) {
+                            case 7 =>
+                                let offset = this.bannerMargin.left
+                                // offset > 0 左滑动, offset < 0 右滑动
+                                let touchIndex: Int64 = Int64(index)
+
+                                var preIndex: Int64 = 0
+                                var nextIndex: Int64 = 0
+                                // 极限值处理
+                                if (touchIndex == 0) {
+                                    preIndex = this.data.size - 1
+                                    nextIndex = touchIndex + 1
+                                } else if (touchIndex == this.data.size - 1) {
+                                    preIndex = touchIndex - 1
+                                    nextIndex = 0
+                                } else {
+                                    preIndex = touchIndex - 1
+                                    nextIndex = touchIndex + 1
+                                }
+                                if (preIndex < 0) {
+                                    preIndex = 0
+                                }
+                                if (preIndex > this.data.size - 1) {
+                                    preIndex = this.data.size - 1
+                                }
+                                if (nextIndex < 0) {
+                                    nextIndex = 0
+                                }
+                                if (nextIndex > this.data.size - 1) {
+                                    nextIndex = this.data.size - 1
+                                }
+
+                            case _ => return
+                        }
+                    }
+                )
+                .onAppear(
+                    {
+                        =>
                         let offset = this.bannerMargin.left
                         // offset > 0 左滑动, offset < 0 右滑动
-                        let touchIndex: Int64 = Int64(index)
+                        let touchIndex = Int64(this.currentPosition)
 
-                        var preIndex: Int64 = 0
-                        var nextIndex: Int64 = 0
+                        var preIndex = 0
+                        var nextIndex = 0
                         // 极限值处理
                         if (touchIndex == 0) {
                             preIndex = this.data.size - 1
@@ -267,39 +323,8 @@ public class Banner {
                         if (nextIndex > this.data.size - 1) {
                             nextIndex = this.data.size - 1
                         }
-
-                    case _ => return}})
-            .onAppear({=>
-                let offset = this.bannerMargin.left
-                // offset > 0 左滑动, offset < 0 右滑动
-                let touchIndex = Int64(this.currentPosition)
-
-                var preIndex = 0
-                var nextIndex = 0
-                // 极限值处理
-                if (touchIndex == 0) {
-                    preIndex = this.data.size - 1
-                    nextIndex = touchIndex + 1
-                } else if (touchIndex == this.data.size - 1) {
-                    preIndex = touchIndex - 1
-                    nextIndex = 0
-                } else {
-                    preIndex = touchIndex - 1
-                    nextIndex = touchIndex + 1
-                }
-                if (preIndex < 0) {
-                    preIndex = 0
-                }
-                if (preIndex > this.data.size - 1) {
-                    preIndex = this.data.size - 1
-                }
-                if (nextIndex < 0) {
-                    nextIndex = 0
-                }
-                if (nextIndex > this.data.size - 1) {
-                    nextIndex = this.data.size - 1
-                }
-            })
+                    }
+                )
         }
     }
 }
