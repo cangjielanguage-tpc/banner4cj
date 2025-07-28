@@ -15,11 +15,11 @@ public class TransformInfo {
     public let targetNextIndex: Int64
 
     // 触摸当前Index
-    var _touchIndex: Int64 = 0
+    public var touchIndex: Int64 = 0
     // 触摸前一个PreIndex
-    var _touchPreIndex: Int64 = 0
+    public var touchPreIndex: Int64 = 0
     // 触摸后一个nextIndex
-    var _touchNextIndex: Int64 = 0
+    public var touchNextIndex: Int64 = 0
 
     public var bannerDuration:?Int32
     public var bannerCurve: Curve
@@ -27,7 +27,7 @@ public class TransformInfo {
     public let transformType: TransformType
 
     public init(pageWidth!: Float32, pageHeight!: Float32, currentOffset!: Int64, targetOffset!: Int64, startIndex!: Int64,
-        targetIndex!: Int64, targetPreIndex!: Int64, targetNextIndex!: Int64, transformType!: TransformType, bannerDuration!:Int32, bannerCurve!: Curve) {
+        targetIndex!: Int64, targetPreIndex!: Int64, targetNextIndex!: Int64, transformType!: TransformType, bannerDuration!:Int32, bannerCurve!: Curve, touchIndex!: Int64, touchPreIndex!: Int64, touchNextIndex!: Int64) {
         this.pageWidth = pageWidth
         this.pageHeight = pageHeight
         this.currentOffset = currentOffset
@@ -39,34 +39,37 @@ public class TransformInfo {
         this.transformType = transformType
         this.bannerDuration = bannerDuration
         this.bannerCurve =bannerCurve
+        this.touchIndex =touchIndex
+        this.touchPreIndex =touchPreIndex
+        this.touchNextIndex =touchNextIndex
     }
 
-    public mut prop touchIndex: Int64 {
-        get() {
-            _touchIndex
-        }
-        set(value) {
-            _touchIndex = value
-        }
-    }
-
-    public mut prop touchPreIndex: Int64 {
-        get() {
-            _touchPreIndex
-        }
-        set(value) {
-            _touchPreIndex = value
-        }
-    }
-
-    public mut prop touchNextIndex: Int64 {
-        get() {
-            touchNextIndex
-        }
-        set(value) {
-            touchNextIndex = value
-        }
-    }
+//    public mut prop touchIndex: Int64 {
+//        get() {
+//            _touchIndex
+//        }
+//        set(value) {
+//            _touchIndex = value
+//        }
+//    }
+//
+//    public mut prop touchPreIndex: Int64 {
+//        get() {
+//            _touchPreIndex
+//        }
+//        set(value) {
+//            _touchPreIndex = value
+//        }
+//    }
+//
+//    public mut prop touchNextIndex: Int64 {
+//        get() {
+//            touchNextIndex
+//        }
+//        set(value) {
+//            touchNextIndex = value
+//        }
+//    }
 
 }
 

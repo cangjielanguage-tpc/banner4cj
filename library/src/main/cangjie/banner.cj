@@ -165,6 +165,7 @@ public class Banner {
     }
 
     func userBannerConfig() {
+        Hilog.error(0x0000, "config","zzzzzzww44  ${this.bannerOptions.animatedEnum}")
         this.swiperController = this.bannerOptions.controller
         this.autoPlay = if (let Some(v) <- this.bannerOptions.autoPlay) {
             v
@@ -195,7 +196,7 @@ public class Banner {
     func userBannerData() {
         let emptyTransforms = TransformInfo(pageWidth: 0.0, pageHeight: 0.0, currentOffset: 0, targetOffset: 0,
             startIndex: 0, targetIndex: 0, targetPreIndex: 0, targetNextIndex: 0, transformType: TransformType.ANIMATE,
-            bannerDuration: 0, bannerCurve: Curve.Ease)
+            bannerDuration: 0, bannerCurve: Curve.Ease, touchIndex: 0, touchPreIndex: 0 , touchNextIndex: 0)
         let tempTransforms: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
         for (i in 0..10) {
             tempTransforms.add(emptyTransforms)
@@ -218,6 +219,7 @@ public class Banner {
     }
 
     func watchBannerOptions() {
+        Hilog.error(0x0000, "config","zzzzzz33")
         this.userBannerConfig()
         this.resolveBoundValue()
     }
@@ -249,6 +251,7 @@ public class Banner {
                         this.swiperWidth = Float32(newValue.width)
                         this.swiperHeight = Float32(newValue.height)
                         this.resolveBoundValue()
+
                     }
                 )
                 .onChange(
@@ -325,6 +328,145 @@ public class Banner {
                         }
                     }
                 )
+            .onGestureSwipe( {
+                index, extraInfo =>
+//                  if (this.bannerOptions.onGestureSwipe) {
+//                    this.bannerOptions.onGestureSwipe(index, extraInfo);
+//                  }
+                  if (!this.canRespTouch) {
+                    return
+                  }
+                  let offset = extraInfo.currentOffset
+                  // offset > 0 左滑动, offset < 0 右滑动
+                  let touchIndex: Int64 = Int64(index)
+
+                  var preIndex = 0;
+                  var nextIndex = 0;
+                  // 极限值处理
+                  if (touchIndex == 0) {
+                    preIndex = this.data.size - 1;
+                    nextIndex = touchIndex + 1;
+                  } else if (touchIndex == this.data.size - 1) {
+                    preIndex = touchIndex - 1;
+                    nextIndex = 0;
+                  } else {
+                    preIndex = touchIndex - 1;
+                    nextIndex = touchIndex + 1;
+                  }
+                  if (preIndex < 0) {
+                    preIndex = 0
+                  }
+                  if (preIndex > this.data.size - 1) {
+                    preIndex = this.data.size - 1
+                  }
+                  if (nextIndex < 0) {
+                    nextIndex = 0
+                  }
+                  if (nextIndex > this.data.size - 1) {
+                    nextIndex = this.data.size - 1
+                  }
+
+
+                  let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
+                  // 百分比为负 当前页面向右滑动
+                  for (i in 0..this.transforms.size) {
+                    if (i == preIndex || i == nextIndex || i == touchIndex) {
+
+                        var itemWidth = this.swiperWidth;
+                        var itemHeight = this.swiperHeight;
+
+                        // 垂直模式
+                        if (this.vertical) {
+                            itemWidth = this.swiperHeight;
+                            itemHeight = this.swiperWidth;
+                        }
+                        let emptyTransform = TransformInfo(pageWidth: itemWidth, pageHeight: itemHeight, currentOffset: Int64(offset), targetOffset: 0,
+                            startIndex: 0, targetIndex: 0, targetPreIndex: 0, targetNextIndex: 0, transformType: TransformType.GESTURE,
+                            bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: touchIndex, touchPreIndex: preIndex, touchNextIndex: nextIndex)
+//                        // 触摸当前Index
+//                        touchIndex: touchIndex,
+//                        // 触摸前一个PreIndex
+//                        touchPreIndex: preIndex,
+//                        // 触摸后一个nextIndex
+//                        touchNextIndex: nextIndex,
+                        tempTransValue.add(emptyTransform)
+
+                    } else {
+                        let emptyTransform = TransformInfo(pageWidth: 0.0, pageHeight: 0.0, currentOffset: 0, targetOffset: 0,
+                            startIndex: 0, targetIndex: 0, targetPreIndex: 0, targetNextIndex: 0, transformType: TransformType.ANIMATE,
+                            bannerDuration: 0, bannerCurve: Curve.Ease, touchIndex: 0, touchPreIndex: 0 , touchNextIndex: 0)
+                        tempTransValue.add(emptyTransform)
+                    }
+                }
+                  this.transforms.set(tempTransValue);
+
+              }
+            )
+            .onAnimationStart({
+                index, targetIndex, extraInfo =>
+//                    if (this.bannerOptions.onAnimationStart) {
+//                        this.bannerOptions.onAnimationStart(index, targetIndex, extraInfo);
+//                    }
+                    this.canRespTouch = false;
+                    let offset = extraInfo.currentOffset;
+                    let targetOffset = extraInfo.targetOffset
+                    // offset > 0 左滑动, offset < 0 右滑动
+                    let endIndex = Int64(targetIndex);
+                    var preIndex = 0;
+                    var nextIndex = 0;
+                    // 极限值处理
+                    if (endIndex == 0) {
+                        preIndex = this.data.size - 1;
+                        nextIndex = endIndex + 1;
+                    } else if (endIndex == this.data.size - 1) {
+                        preIndex = endIndex - 1;
+                        nextIndex = 0;
+                    } else {
+                        preIndex = endIndex - 1;
+                        nextIndex = endIndex + 1;
+                    }
+                    if (preIndex < 0) {
+                        preIndex = 0
+                    }
+                    if (preIndex > this.data.size - 1) {
+                        preIndex = this.data.size - 1
+                    }
+                    if (nextIndex < 0) {
+                        nextIndex = 0
+                    }
+                    if (nextIndex > this.data.size - 1) {
+                        nextIndex = this.data.size - 1
+                    }
+                    let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
+                    for (i in 0..this.transforms.size) {
+                        if (i == preIndex || i == nextIndex || i == endIndex) {
+                            var itemWidth = this.swiperWidth;
+                            var itemHeight = this.swiperHeight;
+                            if (this.vertical) {
+                                itemWidth = this.swiperHeight;
+                                itemHeight = this.swiperWidth;
+                            }
+                            let emptyTransform = TransformInfo(pageWidth: itemWidth, pageHeight: itemHeight, currentOffset: Int64(offset), targetOffset: Int64(targetOffset),
+                                startIndex: Int64(index), targetIndex: Int64(targetIndex), targetPreIndex: preIndex, targetNextIndex: nextIndex, transformType: TransformType.ANIMATE,
+                                bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: 0, touchPreIndex: 0, touchNextIndex: 0)
+                            tempTransValue.add(emptyTransform)
+                        } else {
+                            let emptyTransform = TransformInfo(pageWidth: 0.0, pageHeight: 0.0, currentOffset: 0, targetOffset: 0,
+                                startIndex: 0, targetIndex: 0, targetPreIndex: 0, targetNextIndex: 0, transformType: TransformType.ANIMATE,
+                                bannerDuration: 0, bannerCurve: Curve.Ease, touchIndex: 0, touchPreIndex: 0 , touchNextIndex: 0)
+                            tempTransValue.add(emptyTransform)
+                        }
+                    }
+                    this.transforms.set(tempTransValue);
+            })
+            .onAnimationEnd({
+                index, extraInfo =>
+
+//                  if (this.bannerOptions.onAnimationEnd) {
+//                    this.bannerOptions.onAnimationEnd(index, extraInfo);
+//                  }
+                  this.canRespTouch = true;
+            })
         }
     }
 }

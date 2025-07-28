@@ -8,6 +8,7 @@ import ohos.state_macro_manage.*
 import kit.LocalizationKit.*
 import cjbanner.*
 import cjbanner.config.*
+import ohos.hilog.Hilog
 
 @Entry
 @Component
@@ -31,7 +32,7 @@ class BannerConfigPage {
     var bannerSize: Int64 = 10
 
     @State
-    var autoPlay: Bool = true // 自定播放
+    var autoPlay: Bool = false // 自定播放
 
     @State
     var loop: Bool = true // 是否开启循环
@@ -41,6 +42,9 @@ class BannerConfigPage {
 
     @State
     var interval: UInt32 = 3000 // 当前item停滞时间
+
+    @State
+    var animatedEnum: Int64 = 0 //
 
     @State
     var duration: UInt32 = 800 // 子组件切换动画时长
@@ -67,11 +71,11 @@ class BannerConfigPage {
     func onAnimationEnd(index: Int64, extraInfo: SwiperAnimationEvent): Unit {
     }
 
-    func setBannerOptions(): BannerOptions {
+    func setBannerOptions(): Unit {
+        Hilog.error(0x0000, "config","zzzzzzW2 ${this.animatedEnum}")
         this.bannerOptions = BannerOptions(this.swiperController, this.autoPlay, this.interval, false, this.loop,
-            this.duration, this.vertical, Curve.Linear, this.bannerMargin, 7, this.animatedConfig, onChangeIndex,
+            this.duration, this.vertical, Curve.Linear, this.bannerMargin, this.animatedEnum, this.animatedConfig, onChangeIndex,
             onGestureSwipe, onAnimationStart, onAnimationEnd)
-        return this.bannerOptions
     }
 
     var IMAGE_RESOURCES: Array<AppResource> = [@r(app.media.jpg1), @r(app.media.jpg2), @r(app.media.png3),
@@ -88,6 +92,7 @@ class BannerConfigPage {
         }
         this.data.set(list)
         this.indicatorConfig.setIndicatorSize(this.data.size)
+        setBannerOptions()
     }
 
     var dialogController: CustomDialogController = CustomDialogController(
@@ -96,16 +101,17 @@ class BannerConfigPage {
                 onAccept: ({
                     value =>
                     // 设置select为按下确定按钮时候的选中项index，这样当弹窗再次弹出时显示选中的是上一次确定的选项
-                    this.animatedSelect = value
+                    this.animatedEnum = Int64(value)
                     //console.info("TextPickerDialog:onAccept()  animated index" + JSON.stringify(value))
                     if (let Some(v) <- this.animatedConfig) {
                         this.bannerOptions.setAnimatedConfig(v)
 
                     }
-                         this.bannerOptions.setAnimatedEnum(Int64(this.animatedSelect))
-                }))))
+                        Hilog.error(0x0000, "config","zzzzzzw ${Int64(this.animatedEnum)}")
+                         this.bannerOptions.setAnimatedEnum(Int64(this.animatedEnum))
 
-    var animatedSelect: UInt32 = 1
+                        setBannerOptions()
+                }))))
 
     @State
     var animTypes: Array<String> = [
@@ -131,7 +137,7 @@ class BannerConfigPage {
                     => Router.back()
                 }
                 Column() {
-                    Banner(bannerOptions: setBannerOptions(), data: this.data, currentPosition: 0,
+                    Banner(bannerOptions: this.bannerOptions, data: this.data, currentPosition: 0,
                         bannerContent: this.bannerContent)
                 }.width(100.percent).height(240)
 

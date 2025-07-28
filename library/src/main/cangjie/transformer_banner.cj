@@ -3,13 +3,17 @@
  */
 package cjbanner
 
-import kit.UIKit.*
 import ohos.state_macro_manage.*
 import std.math.*
 import ohos.hilog.*
 import std.sync.Timer
 import cjbanner.transformer.*
 import std.math.*
+import ohos.matrix4.Matrix4Transit
+import ohos.matrix4.Matrix4
+import ohos.matrix4.ScaleOption
+import ohos.matrix4.RotateOption
+import ohos.matrix4.TranslateOption
 
 @Component
 public class TransformerBanner {
@@ -112,6 +116,7 @@ public class TransformerBanner {
         if (let Some(v) <- this.animatedConfig.DepthPage_minScale) {
             this.mDepthPageScaleValue = v
             if (this.mDepthPageScaleValue <= 0.0) {
+                this.mDepthPageScaleValue = 0.0
             } else if (this.mDepthPageScaleValue > 1.0) {
                 this.mDepthPageScaleValue = 1.0
             }
@@ -158,6 +163,7 @@ public class TransformerBanner {
             .opacity(Float64(this.opacityValue))
             .rotate(x: this.rotateX2, y: this.rotateY2, z: this.rotateZ2, angle: this.rotateAngle2,
                 centerX: this.rotateCenterX2, centerY: this.rotateCenterY2)
+            .transform(this.matrix4)
             .visibility(this.visibleStatus)
             .onAreaChange(
                 {
@@ -176,6 +182,7 @@ public class TransformerBanner {
     }
 
     func initMatrix4() {
+        Hilog.error(0x0000, "config","zzzzzz13 t")
         // 缩放
         let scaleX = this.scaleX
         let scaleY = this.scaleY
@@ -186,13 +193,14 @@ public class TransformerBanner {
         let rotateX = this.rotateX
         let rotateY = this.rotateY
         let rotateZ = this.rotateZ
+//        let rotateCenterX = vp2px(Float64(this.rotateCenterX).vp).getOrThrow().value
         let rotateCenterX = this.rotateCenterX
         let rotateCenterY = this.rotateCenterY
         let rotateAngle = this.rotateAngle
 
         // 平移
-        var translateX = this.translateX
-        var translateY = this.translateY
+        var translateX: Float32 = this.translateX
+        var translateY: Float32 = this.translateY
 
         if (this.verticalMode) {
             // 平移
@@ -202,9 +210,10 @@ public class TransformerBanner {
 
         var matrix = Matrix4
             .identity()
+
             .scale(ScaleOption(x: scaleX, y: scaleY, centerX: scaleCenterX, centerY: scaleCenterY))
             .rotate(
-                RotateOption(x: rotateX, y: rotateY, z: rotateZ, centerX: rotateCenterX, centerY: rotateCenterY,
+                RotateOption(x: rotateX, y: rotateY, z: rotateZ, centerX: Float32(rotateCenterX), centerY: Float32(rotateCenterY),
                     angle: rotateAngle))
             .translate(TranslateOption(x: translateX, y: translateY))
 
@@ -217,6 +226,8 @@ public class TransformerBanner {
      * @returns
      */
     func includeSepAnimateEffects(sepAnimateEnum: AnimatedEnum): Bool {
+//        Hilog.error(0x0000, "config","zzzzzz22 ${this.supportAnimatedEnum}")
+
         if (this.supportAnimatedEnum == sepAnimateEnum.value()) {
             return true
         }
@@ -267,7 +278,6 @@ public class TransformerBanner {
             this.opacityValue = this.mAlphaPageAlphaValue
             this.initMatrix4()
         }
-
         if (this.bannerPreMargin.right > 0.0 && this.index == 1
             && this.includeSepAnimateEffects(AnimatedEnum.AlphaPage) && (this.data.size >= 2)) {
             let transformInfo: TransformInfo = this.transforms[this.index];
@@ -338,14 +348,16 @@ public class TransformerBanner {
             // 是否需要alpha动画效果
             let boolAlpha = this.includeSepAnimateEffects(AnimatedEnum.AlphaPage)
             if (boolAlpha) {
+                Hilog.error(0x0000, "config","zzzzzzz225566")
                 this.alphaPageTransform()
             }
 
             let boolDepth = this.includeSepAnimateEffects(AnimatedEnum.DepthPage)
             if (boolDepth) {
+                Hilog.error(0x0000, "config","zzzzzz66")
                 this.depthPageTransform()
             }
-
+            Hilog.error(0x0000, "config","zzzzzzgg1")
             let boolRotateDown = this.includeSepAnimateEffects(AnimatedEnum.RotateDownPage)
             if (boolRotateDown) {
                 this.rotateDownPageTransform()
@@ -364,6 +376,7 @@ public class TransformerBanner {
 
             let boolScaleIn = this.includeSepAnimateEffects(AnimatedEnum.ScaleIn)
             if (boolScaleIn) {
+                Hilog.error(0x0000, "config","ggg1")
                 this.scaleInPageTransform()
             }
 
@@ -373,16 +386,60 @@ public class TransformerBanner {
             }
             let boolMZScaleIn = this.includeSepAnimateEffects(AnimatedEnum.MZScaleIn)
             if (boolMZScaleIn) {
+                Hilog.error(0x0000, "config","ggg2")
                 this.mzScaleInPageTransform()
             }
+        } else if (transformInfo.transformType == TransformType.ANIMATE) {
+            Hilog.error(0x0000, "config","TransformType.ANIMATE t")
+          // 是否需要alpha动画效果 手指松开后自动变化
+          let boolAlpha = this.includeSepAnimateEffects(AnimatedEnum.AlphaPage);
+          if (boolAlpha) {
+            this.alphaPageAnimated();
+          }
+
+          let boolDepth = this.includeSepAnimateEffects(AnimatedEnum.DepthPage);
+          if (boolDepth) {
+            this.depthPageAnimated();
+          }
+
+
+          let boolRotateDown = this.includeSepAnimateEffects(AnimatedEnum.RotateDownPage)
+          if (boolRotateDown) {
+            this.rotateDownPageAnimated()
+          }
+
+          let boolRotateUp = this.includeSepAnimateEffects(AnimatedEnum.RotateUpPage)
+          if (boolRotateUp) {
+            this.rotateUpPageAnimated()
+          }
+
+          let boolRotateY = this.includeSepAnimateEffects(AnimatedEnum.RotateY)
+          if (boolRotateY) {
+            this.is3DRotate = true;
+            this.rotateYPageAnimated()
+          }
+
+          let boolScaleIn = this.includeSepAnimateEffects(AnimatedEnum.ScaleIn)
+          if (boolScaleIn) {
+            this.scaleInPageAnimated()
+          }
+
+          let boolZoomOut = this.includeSepAnimateEffects(AnimatedEnum.ZoomOutPage)
+          if (boolZoomOut) {
+            this.zoomOutPageAnimated()
+          }
+
+          let boolMZScaleIn = this.includeSepAnimateEffects(AnimatedEnum.MZScaleIn)
+          if (boolMZScaleIn) {
+            this.mzScaleInPageAnimated()
+          }
         }
     }
 
     func alphaPageAnimated() {
         let transformInfo: TransformInfo = this.transforms[this.index];
         if (transformInfo.transformType == TransformType.ANIMATE) {
-            Timer.once(Duration.millisecond * 100) {
-                => if (this.isAutoPlay()) { // 自动播放
+                if (this.isAutoPlay()) { // 自动播放
                     if (this.index == transformInfo.startIndex) {
                         this.alphaNormalStatus()
                         animateTo(
@@ -436,7 +493,6 @@ public class TransformerBanner {
                             })
                     }
                 }
-            }
         }
     }
 
@@ -491,7 +547,6 @@ public class TransformerBanner {
             this.rotateAngle = 0.0
             this.initMatrix4()
         }
-
         if (this.bannerPreMargin.right > 0.0 && this.index == 1 && this.includeSepAnimateEffects(AnimatedEnum.DepthPage)
             && (this.data.size >= 2)) {
             let transformInfo: TransformInfo = this.transforms[this.index];
@@ -522,8 +577,10 @@ public class TransformerBanner {
     func depthPageTransform() {
         let transformInfo: TransformInfo = this.transforms[this.index]
         if (transformInfo.transformType == TransformType.GESTURE) {
+            Hilog.error(0x0000, "config","zzzzzz77 ${this.index} ${transformInfo.touchPreIndex} ${transformInfo.touchIndex} ${transformInfo.touchNextIndex}")
             // 手势处理逻辑
             if (this.index == transformInfo.touchPreIndex) {
+                Hilog.error(0x0000, "config","zzzzzz88")
                 // 当前页面属于被触摸前一个页面
                 let onePageWidth = this.transforms[this.index].pageWidth
                 let onePageHeight = this.transforms[this.index].pageHeight
@@ -533,6 +590,7 @@ public class TransformerBanner {
 
                 this.depthPageCalculate(onePageWidth, onePageHeight, currentOffset, position)
             } else if (this.index == transformInfo.touchIndex) {
+                Hilog.error(0x0000, "config","zzzzzz88 11")
                 // 当前页面属于被触摸页面
                 let onePageWidth = this.transforms[this.index].pageWidth
                 let onePageHeight = this.transforms[this.index].pageHeight
@@ -541,6 +599,7 @@ public class TransformerBanner {
 
                 this.depthPageCalculate(onePageWidth, onePageHeight, currentOffset, position)
             } else if (this.index == transformInfo.touchNextIndex) {
+                Hilog.error(0x0000, "config","zzzzzz88 22")
                 // 当前页面属于被触摸后一个页面
                 let onePageWidth = this.transforms[this.index].pageWidth
                 let onePageHeight = this.transforms[this.index].pageHeight
@@ -549,13 +608,16 @@ public class TransformerBanner {
 
                 this.depthPageCalculate(onePageWidth, onePageHeight, currentOffset, position)
             }
+            Hilog.error(0x0000, "config","zzzzzz99 zz2")
             this.initMatrix4()
         }
     }
 
     func depthPageCalculate(onePageWidth: Float32, onePageHeight: Float32, currentOffset: Int64, position: Float32) {
+        Hilog.error(0x0000, "config","zzzzzz10 tt")
         var tempOpacityValue: Float32 = 1.0
         if (position <= 0.0 && position >= -1.0) {
+            Hilog.error(0x0000, "config","zzzzzz11 tt")
             tempOpacityValue = 1.0
             this.translateX = 0.0
             this.scaleX = 1.0
@@ -573,14 +635,14 @@ public class TransformerBanner {
         } else {
             tempOpacityValue = 0.0
         }
+        Hilog.error(0x0000, "config","zzzzzz12")
         this.opacityValue = tempOpacityValue
     }
 
     func depthPageAnimated() {
         let transformInfo: TransformInfo = this.transforms[this.index];
         if (transformInfo.transformType == TransformType.ANIMATE) {
-            Timer.once(Duration.millisecond * 100) {
-                => if (this.isAutoPlay()) {
+            if (this.isAutoPlay()) {
                     // 自动轮播动画
                     if (this.index == transformInfo.startIndex) {
                         this.depthNormalStatus()
@@ -626,7 +688,6 @@ public class TransformerBanner {
                             })
                     }
                 }
-            }
         }
     }
 
@@ -758,6 +819,7 @@ public class TransformerBanner {
     }
 
     func mzScaleInPageTransform() {
+        Hilog.error(0x0000, "config","ggg3")
         let transformInfo: TransformInfo = this.transforms[this.index]
         if (transformInfo.transformType == TransformType.GESTURE) {
             // 手势处理逻辑
@@ -828,10 +890,10 @@ public class TransformerBanner {
     }
 
     func mzScaleInPageAnimated() {
+        Hilog.error(0x0000, "config","Animated 111")
         let transformInfo: TransformInfo = this.transforms[this.index];
         if (transformInfo.transformType == TransformType.ANIMATE) {
-            Timer.once(Duration.millisecond * 100) {
-                => if (this.isAutoPlay()) {
+            if (this.isAutoPlay()) {
                     // 自动轮播动画
                     if (this.index == transformInfo.startIndex) {
                         this.mzScaleInPageNormalStatus()
@@ -884,28 +946,37 @@ public class TransformerBanner {
                     }
                 } else {
                     // 手指松开后续动画
+                    Hilog.error(0x0000, "config","Animated 222 ${this.scaleX} ${this.scaleY} ${this.transforms[this.index].bannerDuration.getOrThrow()}")
                     if (this.index == transformInfo.targetIndex) {
+                        Hilog.error(0x0000, "config","Animated 333")
                         // 目标页面
                         animateTo(
                             AnimateParam(duration: this.transforms[this.index].bannerDuration,
                                 curve: this.transforms[this.index].bannerCurve), {
-                                => this.mzScaleInPageNormalStatus()
+                                =>
+                                Hilog.error(0x0000, "config","Animated 333 --1")
+                                this.mzScaleInPageNormalStatus()
                             })
                     } else if (this.index == transformInfo.targetPreIndex) {
+                        Hilog.error(0x0000, "config","Animated 444")
                         animateTo(
                             AnimateParam(duration: this.transforms[this.index].bannerDuration,
                                 curve: this.transforms[this.index].bannerCurve), {
-                                => this.mzScaleInPageMinStatus()
+                                =>
+                                Hilog.error(0x0000, "config","Animated 444  ---1 ${this.mMZScaleInScaleValue} ${this.mMZScaleInScaleValue}")
+                                this.mzScaleInPageMinStatus()
                             })
                     } else if (this.index == transformInfo.targetNextIndex) {
+                        Hilog.error(0x0000, "config","Animated 555")
                         animateTo(
                             AnimateParam(duration: this.transforms[this.index].bannerDuration,
                                 curve: this.transforms[this.index].bannerCurve), {
-                                => this.mzScaleInPageMaxStatus()
+                                =>
+                                Hilog.error(0x0000, "config","Animated 555  ---1 ${this.mMZScaleInScaleValue} ${this.mMZScaleInScaleValue}")
+                                this.mzScaleInPageMaxStatus()
                             })
                     }
                 }
-            }
         }
     }
 
@@ -1138,8 +1209,7 @@ public class TransformerBanner {
     func rotateDownPageAnimated() {
         let transformInfo: TransformInfo = this.transforms[this.index];
         if (transformInfo.transformType == TransformType.ANIMATE) {
-            Timer.once(Duration.millisecond * 100) {
-                => if (this.isAutoPlay()) {
+                if (this.isAutoPlay()) {
                     // 自动轮播动画
                     if (this.index == transformInfo.startIndex) {
                         this.rotateDownPageNormalStatus()
@@ -1213,7 +1283,6 @@ public class TransformerBanner {
                             })
                     }
                 }
-            }
         }
     }
 
@@ -1502,8 +1571,7 @@ public class TransformerBanner {
     func rotateUpPageAnimated() {
         let transformInfo: TransformInfo = this.transforms[this.index];
         if (transformInfo.transformType == TransformType.ANIMATE) {
-            Timer.once(Duration.millisecond * 100) {
-                => if (this.isAutoPlay()) {
+               if (this.isAutoPlay()) {
                     // 自动轮播动画
                     if (this.index == transformInfo.startIndex) {
                         this.rotateUpPageNormalStatus()
@@ -1577,7 +1645,6 @@ public class TransformerBanner {
                             })
                     }
                 }
-            }
         }
     }
 
@@ -1788,8 +1855,7 @@ public class TransformerBanner {
     func rotateYPageAnimated() {
         let transformInfo: TransformInfo = this.transforms[this.index];
         if (transformInfo.transformType == TransformType.ANIMATE) {
-            Timer.once(Duration.millisecond * 100) {
-                => if (this.isAutoPlay()) {
+                 if (this.isAutoPlay()) {
                     // 自动轮播动画
                     if (this.index == transformInfo.startIndex) {
                         this.rotateYPageNormalStatusLeft()
@@ -1840,7 +1906,6 @@ public class TransformerBanner {
                             })
                     }
                 }
-            }
         }
     }
 
@@ -2041,8 +2106,7 @@ public class TransformerBanner {
     func scaleInPageAnimated() {
         let transformInfo: TransformInfo = this.transforms[this.index];
         if (transformInfo.transformType == TransformType.ANIMATE) {
-            Timer.once(Duration.millisecond * 100) {
-                => if (this.isAutoPlay()) {
+                 if (this.isAutoPlay()) {
                     // 自动轮播动画
                     if (this.index == transformInfo.startIndex) {
                         this.scaleInPageNormalStatus()
@@ -2126,7 +2190,6 @@ public class TransformerBanner {
                             })
                     }
                 }
-            }
         }
     }
 
@@ -2307,8 +2370,7 @@ public class TransformerBanner {
     func zoomOutPageAnimated() {
         let transformInfo: TransformInfo = this.transforms[this.index];
         if (transformInfo.transformType == TransformType.ANIMATE) {
-            Timer.once(Duration.millisecond * 100) {
-                => if (this.isAutoPlay()) {
+                 if (this.isAutoPlay()) {
                     // 自动轮播动画
                     if (this.index == transformInfo.startIndex) {
                         this.zoomOutPageNormalStatus()
@@ -2390,7 +2452,6 @@ public class TransformerBanner {
                             })
                     }
                 }
-            }
         }
     }
 
