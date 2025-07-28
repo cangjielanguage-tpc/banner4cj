@@ -97,7 +97,7 @@ class BannerConfigPage {
 
     var dialogController: CustomDialogController = CustomDialogController(
         CustomDialogControllerOptions(
-            builder: AnimPickerDialog(animTypes: animTypes,
+            builder: AnimPickerDialog(indicatorSelect: UInt32(this.animatedEnum), animTypes: animTypes,
                 onAccept: ({
                     value =>
                     // 设置select为按下确定按钮时候的选中项index，这样当弹窗再次弹出时显示选中的是上一次确定的选项

@@ -182,7 +182,7 @@ public class TransformerBanner {
     }
 
     func initMatrix4() {
-        Hilog.error(0x0000, "config","zzzzzz13 t")
+        Hilog.error(0x0000, "config","zzzzzz13 t ${this.scaleCenterX} ${this.scaleCenterY}")
         // 缩放
         let scaleX = this.scaleX
         let scaleY = this.scaleY
@@ -193,9 +193,8 @@ public class TransformerBanner {
         let rotateX = this.rotateX
         let rotateY = this.rotateY
         let rotateZ = this.rotateZ
-//        let rotateCenterX = vp2px(Float64(this.rotateCenterX).vp).getOrThrow().value
-        let rotateCenterX = this.rotateCenterX
-        let rotateCenterY = this.rotateCenterY
+        let rotateCenterX = vp2px(Float64(this.rotateCenterX).vp).getOrThrow().value
+        let rotateCenterY = vp2px(Float64(this.rotateCenterX).vp).getOrThrow().value
         let rotateAngle = this.rotateAngle
 
         // 平移
@@ -354,7 +353,7 @@ public class TransformerBanner {
 
             let boolDepth = this.includeSepAnimateEffects(AnimatedEnum.DepthPage)
             if (boolDepth) {
-                Hilog.error(0x0000, "config","zzzzzz66")
+                Hilog.error(0x0000, "config","zzzzzz13 tZ qq")
                 this.depthPageTransform()
             }
             Hilog.error(0x0000, "config","zzzzzzgg1")
@@ -625,7 +624,9 @@ public class TransformerBanner {
         } else if (position > 0.0 && position <= 1.0) {
             tempOpacityValue = 1.0 - position
             this.visibleStatus = Visibility.Visible
-            this.translateX = this.sortOutBannerMargin(onePageWidth) * (-position)
+            let vpTranslateX: Float32 = this.sortOutBannerMargin(onePageWidth) * (-position)
+
+            this.translateX = Float32(vp2px(Float64(vpTranslateX).vp).getOrThrow().value)
             let scaleFactor = this.mDepthPageScaleValue + (1.0 - this.mDepthPageScaleValue) * (1.0 - abs(position))
             this.scaleX = Float32(scaleFactor)
             this.scaleY = Float32(scaleFactor)
