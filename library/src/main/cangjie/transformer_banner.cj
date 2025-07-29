@@ -128,6 +128,63 @@ public class TransformerBanner {
                 this.mMZScaleInScaleValue = 1.0
             }
         }
+
+        if (let Some(v) <- this.animatedConfig.RotateDownPage_maxRotate) {
+          this.mRotateDownMaxRotate = Float32(v)
+
+          if (this.mRotateDownMaxRotate <= 0.0) {
+            this.mRotateDownMaxRotate = 0.0
+          } else if (this.mRotateDownMaxRotate >= 90.0) {
+            this.mRotateDownMaxRotate = 90.0
+          }
+
+        }
+
+        if (let Some(v) <- this.animatedConfig.RotateUpPage_maxRotate) {
+          this.mRotateUpMaxRotate = Float32(v)
+          if (this.mRotateUpMaxRotate <= 0.0) {
+            this.mRotateUpMaxRotate = 0.0
+          } else if (this.mRotateUpMaxRotate >= 90.0) {
+            this.mRotateUpMaxRotate = 90.0
+          }
+        }
+
+        if (let Some(v) <- this.animatedConfig.RotateY_maxRotate) {
+          this.mRotateYMaxRotate = Float32(v)
+          if (this.mRotateYMaxRotate <= 0.0) {
+            this.mRotateYMaxRotate = 0.0
+          } else if (this.mRotateYMaxRotate >= 90.0) {
+            this.mRotateYMaxRotate = 90.0
+          }
+        }
+
+        if (let Some(v) <- this.animatedConfig.ScaleIn_minScale) {
+          this.mScaleInPageMinScale = v
+          if (this.mScaleInPageMinScale <= 0.0) {
+            this.mScaleInPageMinScale = 0.0
+          } else if (this.mScaleInPageMinScale >= 1.0) {
+            this.mScaleInPageMinScale = 1.0
+          }
+        }
+
+        if (let Some(v) <- this.animatedConfig.ZoomOutPage_minScale) {
+          this.mZoomOutMinScale = v
+          if (this.mZoomOutMinScale <= 0.0) {
+            this.mZoomOutMinScale = 0.0
+          } else if (this.mZoomOutMinScale >= 1.0) {
+            this.mZoomOutMinScale = 1.0
+          }
+        }
+
+        if (let Some(v) <- this.animatedConfig.ZoomOutPage_minAlpha) {
+          this.mZoomOutMinAlpha = v
+          if (this.mZoomOutMinAlpha <= 0.0) {
+            this.mZoomOutMinAlpha = 0.0
+          } else if (this.mZoomOutMinAlpha >= 1.0) {
+            this.mZoomOutMinAlpha = 1.0
+          }
+        }
+
     }
 
     public override func aboutToAppear() {
@@ -182,7 +239,7 @@ public class TransformerBanner {
     }
 
     func initMatrix4() {
-        Hilog.error(0x0000, "config","zzzzzz13 t ${this.scaleCenterX} ${this.scaleCenterY}")
+        Hilog.error(0x0000, "config","zzzzzz13 t ${this.scaleCenterX} ${this.scaleCenterY} ${this.scaleX} ${this.scaleY}")
         // 缩放
         let scaleX = this.scaleX
         let scaleY = this.scaleY
@@ -381,6 +438,7 @@ public class TransformerBanner {
 
             let boolZoomOut = this.includeSepAnimateEffects(AnimatedEnum.ZoomOutPage)
             if (boolZoomOut) {
+                Hilog.error(0x0000, "config","out1")
                 this.zoomOutPageTransform()
             }
             let boolMZScaleIn = this.includeSepAnimateEffects(AnimatedEnum.MZScaleIn)
@@ -562,13 +620,13 @@ public class TransformerBanner {
             this.opacityValue = 0.0
             //FIXME vp2px
             this.translateX = vp2px(-1.0 * itemWidth)
-            this.translateY = .0
+            this.translateY = 0.0
             this.scaleX = this.mDepthPageScaleValue
             this.scaleY = this.mDepthPageScaleValue
             this.rotateX = 0.0
             this.rotateY = 0.0
             this.rotateZ = 1.0
-            this.rotateAngle = .0
+            this.rotateAngle = 0.0
             this.initMatrix4()
         }
     }
@@ -2076,6 +2134,9 @@ public class TransformerBanner {
     func scaleInPageCalculate(onePageWidth: Float32, onePageHeight: Float32, currentOffset: Int64, position: Float32) {
         if (position <= 0.0 && position >= -1.0) { // [-1,0]
             let scaleFactor = (1.0 + position) * (1.0 - this.mScaleInPageMinScale) + this.mScaleInPageMinScale
+
+            Hilog.error(0x0000, "config","Animated zz  ---1 ${this.mScaleInPageMinScale}")
+            Hilog.error(0x0000, "config","Animated zz2  ---1 ${scaleFactor}")
             this.scaleX = scaleFactor
             this.scaleY = scaleFactor
 
@@ -2358,7 +2419,7 @@ public class TransformerBanner {
             let scaleFactor = max(this.mZoomOutMinScale, 1.0 - abs(position))
             let vertMargin = onePageHeight * (1.0 - scaleFactor) / 2.0
             let horzMargin = this.sortOutBannerMargin(onePageWidth) * (1.0 - scaleFactor) / 2.0
-            this.translateX = -horzMargin + vertMargin / .0
+            this.translateX = -horzMargin + vertMargin / 2.0
             this.scaleX = scaleFactor
             this.scaleY = scaleFactor
             this.opacityValue = this.mZoomOutMinAlpha +
@@ -2487,7 +2548,7 @@ public class TransformerBanner {
 
         this.initMatrix4()
 
-        this.initMatrix4()
+//        this.initMatrix4()
     }
 
     func zoomOutPageNormalStatus() {
