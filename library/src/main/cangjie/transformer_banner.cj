@@ -193,8 +193,8 @@ public class TransformerBanner {
         let rotateX = this.rotateX
         let rotateY = this.rotateY
         let rotateZ = this.rotateZ
-        let rotateCenterX = vp2px(Float64(this.rotateCenterX).vp).getOrThrow().value
-        let rotateCenterY = vp2px(Float64(this.rotateCenterX).vp).getOrThrow().value
+        let rotateCenterX = this.rotateCenterX
+        let rotateCenterY = this.rotateCenterY
         let rotateAngle = this.rotateAngle
 
         // 平移
@@ -760,7 +760,7 @@ public class TransformerBanner {
             if (this.verticalMode) {
                 itemWidth = this.stackHeight
             }
-            this.translateX = (1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0
+            this.translateX = vp2px((1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0)
             this.initMatrix4()
         }
 
@@ -778,7 +778,7 @@ public class TransformerBanner {
                 itemWidth = this.stackHeight
             }
 
-            this.translateX = -(1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0
+            this.translateX = vp2px(-(1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0)
             this.initMatrix4()
         }
         if (this.bannerPreMargin.right > 0.0 && this.index == transformInfo.touchIndex + 1
@@ -795,7 +795,7 @@ public class TransformerBanner {
                 itemWidth = this.stackHeight
             }
 
-            this.translateX = -(1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0
+            this.translateX = vp2px(-(1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0)
             this.initMatrix4()
         }
 
@@ -814,7 +814,7 @@ public class TransformerBanner {
                 itemWidth = this.stackHeight
             }
 
-            this.translateX = (1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0
+            this.translateX = vp2px((1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0)
             this.initMatrix4()
         }
     }
@@ -1056,8 +1056,8 @@ public class TransformerBanner {
             this.rotateY = 0.0
             this.rotateZ = 1.0
             //FIXME vp2px
-            this.rotateCenterX = vp2px(itemWidth - itemWidth / 2.0)
-            this.rotateCenterY = vp2px(itemHeight - itemHeight / 2.0)
+            this.rotateCenterX = itemWidth - itemWidth / 2.0
+            this.rotateCenterY = itemHeight - itemHeight / 2.0
             this.rotateAngle = -this.mRotateDownMaxRotate
             this.initMatrix4()
         }
@@ -1085,8 +1085,8 @@ public class TransformerBanner {
             this.rotateY = 0.0
             this.rotateZ = 1.0
             //FIXME vp2px
-            this.rotateCenterX = vp2px(0.0 - itemWidth / 2.0)
-            this.rotateCenterY = vp2px(itemHeight - itemHeight / 2.0)
+            this.rotateCenterX = 0.0 - itemWidth / 2.0
+            this.rotateCenterY = itemHeight - itemHeight / 2.0
             this.rotateAngle = this.mRotateDownMaxRotate
             this.initMatrix4()
         }
@@ -1114,8 +1114,8 @@ public class TransformerBanner {
             this.rotateY = 0.0
             this.rotateZ = 1.0
             //FIXME vp2px
-            this.rotateCenterX = vp2px(0.0 - itemWidth / 2.0)
-            this.rotateCenterY = vp2px(itemHeight - itemHeight / 2.0)
+            this.rotateCenterX = 0.0 - itemWidth / 2.0
+            this.rotateCenterY = itemHeight - itemHeight / 2.0
             this.rotateAngle = this.mRotateDownMaxRotate
             this.initMatrix4()
         }
@@ -1142,8 +1142,8 @@ public class TransformerBanner {
             this.rotateY = 0.0
             this.rotateZ = 1.0
             //FIXME vp2px
-            this.rotateCenterX = vp2px(itemWidth - itemWidth / 2.0)
-            this.rotateCenterY = vp2px(itemHeight - itemHeight / 2.0)
+            this.rotateCenterX = itemWidth - itemWidth / 2.0
+            this.rotateCenterY = itemHeight - itemHeight / 2.0
             this.rotateAngle = -this.mRotateDownMaxRotate
             this.initMatrix4()
         }
@@ -1773,8 +1773,8 @@ public class TransformerBanner {
             this.rotateX2 = 0.0
             this.rotateY2 = 1.0
             this.rotateZ2 = 0.0
-            this.rotateCenterX2 = Float64(itemWidth).px
-            this.rotateCenterY2 = Float64(itemHeight / 2.0).px
+            this.rotateCenterX2 = Float64(itemWidth)
+            this.rotateCenterY2 = Float64(itemHeight / 2.0)
             this.rotateAngle2 = -this.mRotateYMaxRotate
         }
 
@@ -1795,7 +1795,7 @@ public class TransformerBanner {
             this.rotateY2 = 1.0
             this.rotateZ2 = 0.0
             this.rotateCenterX2 = 0.0
-            this.rotateCenterY2 = Float64(itemHeight / 2.0).px
+            this.rotateCenterY2 = Float64(itemHeight / 2.0)
             this.rotateAngle2 = this.mRotateYMaxRotate
         }
     }
@@ -1832,23 +1832,23 @@ public class TransformerBanner {
 
     func rotateYPageCalculate(onePageWidth: Float32, onePageHeight: Float32, currentOffset: Int64, position: Float32) {
         if (position <= 0.0 && position >= -1.0) { // [-1,0]
-            this.rotateCenterX2 = Float64(this.sortOutBannerMargin(onePageWidth)).px
-            this.rotateCenterY2 = Float64(onePageHeight / 2.0).px
+            this.rotateCenterX2 = Float64(this.sortOutBannerMargin(onePageWidth))
+            this.rotateCenterY2 = Float64(onePageHeight / 2.0)
             this.rotateAngle2 = this.mRotateYMaxRotate * position
         } else if (position > 0.0 && position <= 1.0) { //(0,1]
 
             this.rotateCenterX2 = 0
-            this.rotateCenterY2 = Float64(onePageHeight / 2.0).px
+            this.rotateCenterY2 = Float64(onePageHeight / 2.0)
             this.rotateAngle2 = this.mRotateYMaxRotate * position
         } else { // [-Infinity, -1) && (1,+Infinity]
             if (position < -1.0) { // [-Infinity, -1)
                 this.rotateAngle2 = -this.mRotateYMaxRotate
-                this.rotateCenterX2 = Float64(this.sortOutBannerMargin(onePageWidth)).px
-                this.rotateCenterY2 = Float64(onePageHeight / 2.0).px
+                this.rotateCenterX2 = Float64(this.sortOutBannerMargin(onePageWidth))
+                this.rotateCenterY2 = Float64(onePageHeight / 2.0)
             } else if (position > 1.0) { //(1,+Infinity]
                 this.rotateAngle2 = this.mRotateYMaxRotate
                 this.rotateCenterX2 = 0
-                this.rotateCenterY2 = Float64(onePageHeight / 2.0).px
+                this.rotateCenterY2 = Float64(onePageHeight / 2.0)
             }
         }
 
@@ -1919,7 +1919,7 @@ public class TransformerBanner {
         this.rotateY2 = 1.0
         this.rotateZ2 = 0.0
         this.rotateCenterX2 = .0
-        this.rotateCenterY2 = Float64(this.getItemHeight() / 2.0).px
+        this.rotateCenterY2 = Float64(this.getItemHeight() / 2.0)
         this.rotateAngle2 = this.mRotateYMaxRotate
     }
 
@@ -1927,8 +1927,8 @@ public class TransformerBanner {
         this.rotateX2 = 0.0
         this.rotateY2 = 1.0
         this.rotateZ2 = 0.0
-        this.rotateCenterX2 = Float64(this.getItemWidth()).px
-        this.rotateCenterY2 = Float64(this.getItemHeight() / 2.0).px
+        this.rotateCenterX2 = Float64(this.getItemWidth())
+        this.rotateCenterY2 = Float64(this.getItemHeight() / 2.0)
         this.rotateAngle2 = 0.0
     }
 
@@ -1937,7 +1937,7 @@ public class TransformerBanner {
         this.rotateY2 = 1.0
         this.rotateZ2 = 0.0
         this.rotateCenterX2 = 0.0
-        this.rotateCenterY2 = Float64(this.getItemHeight() / 2.0).px
+        this.rotateCenterY2 = Float64(this.getItemHeight() / 2.0)
         this.rotateAngle2 = 0.0
     }
 
@@ -1945,8 +1945,8 @@ public class TransformerBanner {
         this.rotateX2 = 0.0
         this.rotateY2 = 1.0
         this.rotateZ2 = 0.0
-        this.rotateCenterX2 = Float64(this.getItemWidth()).px
-        this.rotateCenterY2 = Float64(this.getItemHeight() / 2.0).px
+        this.rotateCenterX2 = Float64(this.getItemWidth())
+        this.rotateCenterY2 = Float64(this.getItemHeight() / 2.0)
         this.rotateAngle2 = -this.mRotateYMaxRotate
     }
 
@@ -1978,8 +1978,8 @@ public class TransformerBanner {
             this.scaleX = this.mScaleInPageMinScale
             this.scaleY = this.mScaleInPageMinScale
             //FIXME vp2px
-            this.scaleCenterX = vp2px(itemWidth - itemWidth / 2.0)
-            this.scaleCenterY = vp2px(itemHeight / 2.0 - itemHeight / 2.0)
+            this.scaleCenterX = itemWidth - itemWidth / 2.0
+            this.scaleCenterY = itemHeight / 2.0 - itemHeight / 2.0
             this.initMatrix4()
         }
 
@@ -1998,8 +1998,8 @@ public class TransformerBanner {
             this.scaleX = this.mScaleInPageMinScale
             this.scaleY = this.mScaleInPageMinScale
             //FIXME vp2px
-            this.scaleCenterX = vp2px(0.0 - itemWidth / 2.0)
-            this.scaleCenterY = vp2px(itemHeight / 2.0 - itemHeight / 2.0)
+            this.scaleCenterX = 0.0 - itemWidth / 2.0
+            this.scaleCenterY = itemHeight / 2.0 - itemHeight / 2.0
             this.initMatrix4()
         }
         if (this.bannerPreMargin.right > 0.0 && this.index == transformInfo.touchIndex + 1 &&
@@ -2017,8 +2017,8 @@ public class TransformerBanner {
             this.scaleX = this.mScaleInPageMinScale
             this.scaleY = this.mScaleInPageMinScale
             //FIXME vp2px
-            this.scaleCenterX = vp2px(0.0 - itemWidth / 2.0)
-            this.scaleCenterY = vp2px(itemHeight / 2.0 - itemHeight / 2.0)
+            this.scaleCenterX = 0.0 - itemWidth / 2.0
+            this.scaleCenterY = itemHeight / 2.0 - itemHeight / 2.0
             this.initMatrix4()
         }
 
@@ -2037,8 +2037,8 @@ public class TransformerBanner {
             this.scaleX = this.mScaleInPageMinScale
             this.scaleY = this.mScaleInPageMinScale
             //FIXME vp2px
-            this.scaleCenterX = vp2px(itemWidth - itemWidth / 2.0)
-            this.scaleCenterY = vp2px(itemHeight / 2.0 - itemHeight / 2.0)
+            this.scaleCenterX = itemWidth - itemWidth / 2.0
+            this.scaleCenterY = itemHeight / 2.0 - itemHeight / 2.0
             this.initMatrix4()
         }
     }
@@ -2104,8 +2104,8 @@ public class TransformerBanner {
             }
         }
         // 矩阵和View之间的映射关系
-        this.scaleCenterX = vp2px(this.scaleCenterX - this.sortOutBannerMargin(onePageWidth) / 2.0)
-        this.scaleCenterY = vp2px(this.scaleCenterY - onePageHeight / 2.0)
+        this.scaleCenterX = this.scaleCenterX - this.sortOutBannerMargin(onePageWidth) / 2.0
+        this.scaleCenterY = this.scaleCenterY - onePageHeight / 2.0
     }
 
     func scaleInPageAnimated() {
@@ -2202,8 +2202,8 @@ public class TransformerBanner {
         this.scaleX = this.mScaleInPageMinScale
         this.scaleY = this.mScaleInPageMinScale
         //FIXME vp2px
-        this.scaleCenterX = vp2px(0.0 - this.getItemWidth() / 2.0)
-        this.scaleCenterY = vp2px(this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0)
+        this.scaleCenterX = 0.0 - this.getItemWidth() / 2.0
+        this.scaleCenterY = this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0
         this.initMatrix4()
     }
 
@@ -2211,8 +2211,8 @@ public class TransformerBanner {
         this.scaleX = this.mScaleInPageMinScale + (1.0 - this.mScaleInPageMinScale) * 0.5
         this.scaleY = this.mScaleInPageMinScale + (1.0 - this.mScaleInPageMinScale) * 0.5
         //FIXME vp2px
-        this.scaleCenterX = vp2px(this.getItemWidth() * 0.25 - this.getItemWidth() / 2.0)
-        this.scaleCenterY = vp2px(this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0)
+        this.scaleCenterX = this.getItemWidth() * 0.25 - this.getItemWidth() / 2.0
+        this.scaleCenterY = this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0
 
         this.initMatrix4()
     }
@@ -2221,8 +2221,8 @@ public class TransformerBanner {
         this.scaleX = 1.0
         this.scaleY = 1.0
         //FIXME vp2px
-        this.scaleCenterX = vp2px(this.getItemWidth() * this.ScaleIn_PAGE_DEFAULT_CENTER - this.getItemWidth() / 2.0)
-        this.scaleCenterY = vp2px(this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0)
+        this.scaleCenterX = this.getItemWidth() * this.ScaleIn_PAGE_DEFAULT_CENTER - this.getItemWidth() / 2.0
+        this.scaleCenterY = this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0
 
         this.initMatrix4()
     }
@@ -2231,8 +2231,8 @@ public class TransformerBanner {
         this.scaleX = this.mScaleInPageMinScale
         this.scaleY = this.mScaleInPageMinScale
         //FIXME vp2px
-        this.scaleCenterX = vp2px(this.getItemWidth() - this.getItemWidth() / 2.0)
-        this.scaleCenterY = vp2px(this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0)
+        this.scaleCenterX = this.getItemWidth() - this.getItemWidth() / 2.0
+        this.scaleCenterY = this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0
         this.initMatrix4()
     }
 
@@ -2240,8 +2240,8 @@ public class TransformerBanner {
         this.scaleX = this.mScaleInPageMinScale + (1.0 - this.mScaleInPageMinScale) * 0.5
         this.scaleY = this.mScaleInPageMinScale + (1.0 - this.mScaleInPageMinScale) * 0.5
         //FIXME vp2px
-        this.scaleCenterX = vp2px(this.getItemWidth() * 0.75 - this.getItemWidth() / 2.0)
-        this.scaleCenterY = vp2px(this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0)
+        this.scaleCenterX = this.getItemWidth() * 0.75 - this.getItemWidth() / 2.0
+        this.scaleCenterY = this.getItemHeight() / 2.0 - this.getItemHeight() / 2.0
 
         this.initMatrix4()
     }
