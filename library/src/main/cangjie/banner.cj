@@ -135,7 +135,7 @@ public class Banner {
     @State
     var bannerMargin: BannerMargin = BannerMargin(left: 0.0, right: 0.0) // 水平是左右的margin,垂直为上下的margin
     @State
-    var animatedEnum: Int64 = 0 // 动画效果
+    var animatedEnum: AnimatedEnum = AnimatedEnum.NonePage // 动画效果
     @State
     var animatedConfig: AnimatedConfig = AnimatedConfig(AlphaPage_minAlpha: 0.0, DepthPage_minScale: 0.0,
         MZScaleIn_minScale: 0.0, RotateDownPage_maxRotate: 0, RotateUpPage_maxRotate: 0, RotateY_maxRotate: 0,
@@ -165,7 +165,6 @@ public class Banner {
     }
 
     func userBannerConfig() {
-        Hilog.error(0x0000, "config","zzzzzzww44  ${this.bannerOptions.animatedEnum}")
         this.swiperController = this.bannerOptions.controller
         this.autoPlay = if (let Some(v) <- this.bannerOptions.autoPlay) {
             v
@@ -259,7 +258,7 @@ public class Banner {
                         index =>
                         this.bannerOptions.onChange(index)
                         match (animatedEnum) {
-                            case 7 =>
+                            case AnimatedEnum.ScaleIn =>
                                 let offset = this.bannerMargin.left
                                 // offset > 0 左滑动, offset < 0 右滑动
                                 let touchIndex: Int64 = Int64(index)

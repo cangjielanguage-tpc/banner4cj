@@ -19,7 +19,7 @@ public class BannerOptions {
     var disableSwipe: Bool = false // 禁止触摸
 
     var bannerMargin: ?BannerMargin = BannerMargin(left: 0.0, right: 0.0) // 水平是左右的margin,垂直为上下的margin
-    var animatedEnum: Int64 = 0 // 动画效果
+    var animatedEnum: AnimatedEnum = AnimatedEnum.NonePage // 动画效果
     var animatedConfig: ?AnimatedConfig = None
 
     var onChange: (index: Int32) -> Unit = {
@@ -39,7 +39,7 @@ public class BannerOptions {
     }
 
     public init(controller: SwiperController, autoPlay: Bool, interval: UInt32, indicator: Bool, loop: Bool,
-        duration: UInt32, vertical: Bool, curve: Curve, bannerMargin: ?BannerMargin, animatedEnum: Int64,
+        duration: UInt32, vertical: Bool, curve: Curve, bannerMargin: ?BannerMargin, animatedEnum: AnimatedEnum,
         animatedConfig: ?AnimatedConfig, onChange: (Int32) -> Unit,
         onGestureSwipe: (Int64, SwiperAnimationEvent) -> Unit,
         onAnimationStart: (Int64, Int64, SwiperAnimationEvent) -> Unit,
@@ -74,7 +74,7 @@ public class BannerOptions {
         this.animatedConfig = config
     }
 
-    public func setAnimatedEnum(animatedType: Int64) {
+    public func setAnimatedEnum(animatedType: AnimatedEnum) {
         this.animatedEnum = animatedType
     }
 }

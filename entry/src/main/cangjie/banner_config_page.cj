@@ -9,6 +9,7 @@ import kit.LocalizationKit.*
 import cjbanner.*
 import cjbanner.config.*
 import ohos.hilog.Hilog
+import cjbanner.transformer.AnimatedEnum
 
 @Entry
 @Component
@@ -41,10 +42,26 @@ class BannerConfigPage {
     var vertical: Bool = false // 是否纵向滑动
 
     @State
-    var interval: UInt32 = 3000 // 当前item停滞时间
+    var animatedSelect: Int64 = 2 // 当前item停滞时间
+
+
+    var animatedSupports: Array<AnimatedEnum> = [
+      AnimatedEnum.NonePage,
+      AnimatedEnum.AlphaPage,
+      AnimatedEnum.DepthPage,
+      AnimatedEnum.MZScaleIn ,
+      AnimatedEnum.RotateDownPage ,
+      AnimatedEnum.RotateUpPage,
+      AnimatedEnum.RotateY ,
+      AnimatedEnum.ScaleIn ,
+      AnimatedEnum.ZoomOutPage
+      ]
 
     @State
-    var animatedEnum: Int64 = 0 //
+    var interval: UInt32 = 3000 // 选中动画效果
+
+    @State
+    var animatedEnum: AnimatedEnum = AnimatedEnum.NonePage //
 
     @State
     var duration: UInt32 = 800 // 子组件切换动画时长
@@ -72,9 +89,8 @@ class BannerConfigPage {
     }
 
     func setBannerOptions(): Unit {
-        Hilog.error(0x0000, "config","zzzzzzW2 ${this.animatedEnum}")
         this.bannerOptions = BannerOptions(this.swiperController, this.autoPlay, this.interval, false, this.loop,
-            this.duration, this.vertical, Curve.Linear, this.bannerMargin, this.animatedEnum, this.animatedConfig, onChangeIndex,
+            this.duration, this.vertical, Curve.Linear, this.bannerMargin, animatedSupports[animatedSelect], this.animatedConfig, onChangeIndex,
             onGestureSwipe, onAnimationStart, onAnimationEnd)
     }
 
@@ -97,18 +113,17 @@ class BannerConfigPage {
 
     var dialogController: CustomDialogController = CustomDialogController(
         CustomDialogControllerOptions(
-            builder: AnimPickerDialog(indicatorSelect: UInt32(this.animatedEnum), animTypes: animTypes,
+            builder: AnimPickerDialog(animTypes: animTypes,
                 onAccept: ({
                     value =>
                     // 设置select为按下确定按钮时候的选中项index，这样当弹窗再次弹出时显示选中的是上一次确定的选项
-                    this.animatedEnum = Int64(value)
+                    this.animatedSelect = Int64(value)
                     //console.info("TextPickerDialog:onAccept()  animated index" + JSON.stringify(value))
                     if (let Some(v) <- this.animatedConfig) {
                         this.bannerOptions.setAnimatedConfig(v)
 
                     }
-                        Hilog.error(0x0000, "config","zzzzzzw ${Int64(this.animatedEnum)}")
-                         this.bannerOptions.setAnimatedEnum(Int64(this.animatedEnum))
+                         this.bannerOptions.setAnimatedEnum(this.animatedSupports[this.animatedSelect])
 
                         setBannerOptions()
                 }))))

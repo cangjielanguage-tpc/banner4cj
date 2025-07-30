@@ -37,7 +37,7 @@ public class TransformerBanner {
     var transforms: ObservedArrayList<TransformInfo>
 
     @Link
-    var supportAnimatedEnum: Int64
+    var supportAnimatedEnum: AnimatedEnum
 
     @State
     var opacityValue: Float32 = 1.0
@@ -284,7 +284,7 @@ public class TransformerBanner {
     func includeSepAnimateEffects(sepAnimateEnum: AnimatedEnum): Bool {
 //        Hilog.error(0x0000, "config","zzzzzz22 ${this.supportAnimatedEnum}")
 
-        if (this.supportAnimatedEnum == sepAnimateEnum.value()) {
+        if (this.supportAnimatedEnum == sepAnimateEnum) {
             return true
         }
         return false

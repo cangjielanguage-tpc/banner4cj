@@ -59,6 +59,36 @@ class EntryView {
                     }
                 )
             }
+            Button("Level0 Test")
+                .shape(ShapeType.Capsule)
+                .backgroundColor(0x317aff)
+                .width(80.percent)
+                .height(40)
+                .fontSize(26.vp)
+                .margin(top: 20.0)
+                .onClick { _ =>
+                    Router.push(url: "Leve_L0")
+                }
+            Button("Level1 Test")
+                .shape(ShapeType.Capsule)
+                .backgroundColor(0x317aff)
+                .width(80.percent)
+                .height(40)
+                .fontSize(26.vp)
+                .margin(top: 20.0)
+                .onClick { _ =>
+                    Router.push(url: "Leve_L1")
+                }
+            Button("Level2 Test")
+                .shape(ShapeType.Capsule)
+                .backgroundColor(0x317aff)
+                .width(80.percent)
+                .height(40)
+                .fontSize(26.vp)
+                .margin(top: 20.0)
+                .onClick { _ =>
+                    Router.push(url: "Leve_L2")
+                }
         }
             .width(100.percent)
             .height(100.percent)

@@ -11,6 +11,7 @@ import cjbanner.indicator.CircleIndicator
 import ohos.router.Router
 import ohos.hilog.Hilog
 import cjbanner.config.IndicatorConfig
+import cjbanner.transformer.AnimatedEnum
 
 @Entry
 @Component
@@ -81,12 +82,12 @@ class BannerSamplePage {
 
     func setBannerOptions(): BannerOptions {
         return BannerOptions(this.swiperController, this.autoPlay, this.interval, false, this.loop, this.duration,
-            this.vertical, Curve.Linear, this.bannerMargin, 8, this.animatedConfig, onChangeIndex, onGestureSwipe, onAnimationStart, onAnimationEnd)
+            this.vertical, Curve.Linear, this.bannerMargin, AnimatedEnum.ZoomOutPage, this.animatedConfig, onChangeIndex, onGestureSwipe, onAnimationStart, onAnimationEnd)
     }
 
     func setTouTiaoBannerOptions(): BannerOptions {
         return BannerOptions(this.touTiaoSwiperController, true, 3000, false, true, 800, true, Curve.Linear,
-            this.bannerMargin, 8, this.animatedConfig, onChangeIndex, onGestureSwipe, onAnimationStart, onAnimationEnd)
+            this.bannerMargin, AnimatedEnum.ZoomOutPage, this.animatedConfig, onChangeIndex, onGestureSwipe, onAnimationStart, onAnimationEnd)
     }
 
     public override func aboutToAppear() {
