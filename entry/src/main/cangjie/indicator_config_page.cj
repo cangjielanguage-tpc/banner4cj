@@ -302,7 +302,7 @@ class IndicatorConfigPage {
     func createNewDataList() {
         let list = ObservedArrayList<BannerBean>()
         for (i in 0..bannerSize) {
-            list.append(BannerBean(IMAGE_RESOURCES[i % 4], "", "数字：${i + 1}", 3))
+            list.append(BannerBean(IMAGE_RESOURCES[i % 4], "数字：${i + 1}", 3))
         }
         this.data.set(list)
         this.indicatorConfig.setIndicatorSize(this.data.size)

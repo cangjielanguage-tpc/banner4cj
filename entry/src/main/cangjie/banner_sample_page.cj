@@ -24,11 +24,11 @@ class BannerSamplePage {
     @State
     var touTiaoData: ObservedArrayList<BannerBean> = ObservedArrayList<BannerBean>(
         [
-            BannerBean(@r(app.media.jpg1), "", "听风,赏雨", 3),
-            BannerBean(@r(app.media.jpg2), "", "迪力拉提拉", 1),
-            BannerBean(@r(app.media.png3), "", "爱美,人间有之", 3),
-            BannerBean(@r(app.media.png3), "", "洋洋洋,气质篇", 1),
-            BannerBean(@r(app.media.png3), "", "生活的态度", 3)
+            BannerBean(@r(app.media.jpg1), "听风,赏雨", 3),
+            BannerBean(@r(app.media.jpg2), "迪力拉提拉", 1),
+            BannerBean(@r(app.media.png3), "爱美,人间有之", 3),
+            BannerBean(@r(app.media.png3), "洋洋洋,气质篇", 1),
+            BannerBean(@r(app.media.png3), "生活的态度", 3)
         ]
     )
 
@@ -96,7 +96,7 @@ class BannerSamplePage {
     func createNewDataList() {
         let list = ObservedArrayList<BannerBean>()
         for (i in 0..bannerSize) {
-            list.append(BannerBean(IMAGE_RESOURCES[i % 4], "", "数字：${i + 1}", 3))
+            list.append(BannerBean(IMAGE_RESOURCES[i % 4], "数字：${i + 1}", 3))
         }
         this.data.set(list)
         this.indicatorConfig.setIndicatorSize(this.data.size)

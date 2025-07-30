@@ -7,13 +7,11 @@ import kit.LocalizationKit.*
 
 public class BannerBean {
     var _imageRes: ?AppResource = None
-    var _imageUrl: ?String = None
     var _title: String = ""
     var _viewType: Int64 = 1
 
-    public init(imageRes: ?AppResource, imageUrl: ?String, title: String, viewType: Int64) {
+    public init(imageRes: ?AppResource, title: String, viewType: Int64) {
         this._imageRes = imageRes
-        this._imageUrl = imageUrl
         this._title = title
         this._viewType = viewType
     }
@@ -27,14 +25,6 @@ public class BannerBean {
         }
     }
 
-    public mut prop imageUrl: ?String {
-        get() {
-            _imageUrl
-        }
-        set(v) {
-            _imageUrl = v
-        }
-    }
 
     public mut prop title: String {
         get() {
