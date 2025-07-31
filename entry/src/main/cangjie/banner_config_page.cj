@@ -68,7 +68,7 @@ class BannerConfigPage {
 
     @State
     var animatedConfig: ?AnimatedConfig = AnimatedConfig(AlphaPage_minAlpha: 0.0, DepthPage_minScale: 0.0,
-        MZScaleIn_minScale: 0.0, RotateDownPage_maxRotate: 0, RotateUpPage_maxRotate: 0, RotateY_maxRotate: 0,
+        MZScaleIn_minScale: 0.0, RotateDownPage_maxRotate: 30, RotateUpPage_maxRotate: 15, RotateY_maxRotate: 45,
         ScaleIn_minScale: 0.0, ZoomOutPage_minScale: 0.0, ZoomOutPage_minAlpha: 0.0)
 
     @State
@@ -118,7 +118,6 @@ class BannerConfigPage {
                     value =>
                     // 设置select为按下确定按钮时候的选中项index，这样当弹窗再次弹出时显示选中的是上一次确定的选项
                     this.animatedSelect = Int64(value)
-                    //console.info("TextPickerDialog:onAccept()  animated index" + JSON.stringify(value))
                     if (let Some(v) <- this.animatedConfig) {
                         this.bannerOptions.setAnimatedConfig(v)
 
