@@ -181,6 +181,9 @@ public class Banner {
         this.duration = this.bannerOptions.duration
         this.vertical = this.bannerOptions.vertical
         this.curve = this.bannerOptions.curve
+        if (let Some(v) <- this.bannerOptions.bannerMargin) {
+            this.bannerMargin = v
+        }
         this.disableSwipe = this.bannerOptions.disableSwipe
         this.animatedEnum = this.bannerOptions.animatedEnum
         this.animatedConfig = if (let Some(v) <- this.bannerOptions.animatedConfig) {
@@ -235,6 +238,8 @@ public class Banner {
                     })
             }
                 .index(this.currentPosition)
+                .prevMargin(Float64(this.bannerMargin.left).vp)
+                .nextMargin(Float64(this.bannerMargin.right).vp)
                 .autoPlay(this.autoPlay)
                 .vertical(this.vertical)
                 .disableSwipe(this.disableSwipe)
