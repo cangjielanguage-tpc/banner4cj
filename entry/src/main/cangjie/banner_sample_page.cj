@@ -64,7 +64,7 @@ class BannerSamplePage {
     var animatedConfig: ?AnimatedConfig = Option<AnimatedConfig>.None
 
     @State
-    var bannerMargin: BannerMargin = BannerMargin(left: 40.0, right: 40.0) // 水平是左右的margin,垂直为上下的margin
+    var bannerMargin: BannerMargin = BannerMargin(left: 0.0, right: 0.0) // 水平是左右的margin,垂直为上下的margin
 
     func onChangeIndex(index: Int32) {
         this.itemIndex = index + 1
