@@ -1,10 +1,11 @@
 {
   "name": "@cangjie-tpc/banner",
   "version": "1.0.0",
-  "description": "广告图片轮播控件",
-  "main": "",
+  "description": "Please describe the basic information.",
+  "main": "Index.ets",
   "author": "cangjie-tpc",
-  "license": "Apache License 2.0",
+  "types": "./Index.ets",
+  "license": "Apache-2.0",
   "dependencies": {
   }
 }

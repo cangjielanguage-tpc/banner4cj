@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package cjbanner
+package cjbanner.config
 
 import ohos.image.*
 import ohos.state_macro_manage.*
@@ -30,14 +30,6 @@ public class IndicatorConfig {
     var radius: Float64 = BannerConfig.INDICATOR_RADIUS
     @Publish
     var height: Float64 = BannerConfig.INDICATOR_HEIGHT
-
-    public func initData(indicatorSize: Int64, currentPosition: Int32, selectedColor: Color, normalColor: Color): IndicatorConfig {
-        this.indicatorSize = indicatorSize
-        this.currentPosition = currentPosition
-        this.selectedColor = selectedColor
-        this.normalColor = normalColor
-        return this
-    }
 
     public func getIndicatorSize(): Int64 {
         return this.indicatorSize
