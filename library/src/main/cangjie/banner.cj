@@ -334,9 +334,7 @@ public class Banner {
                 )
             .onGestureSwipe( {
                 index, extraInfo =>
-//                  if (this.bannerOptions.onGestureSwipe) {
-//                    this.bannerOptions.onGestureSwipe(index, extraInfo);
-//                  }
+
                   if (!this.canRespTouch) {
                     return
                   }
@@ -408,9 +406,7 @@ public class Banner {
             )
             .onAnimationStart({
                 index, targetIndex, extraInfo =>
-//                    if (this.bannerOptions.onAnimationStart) {
-//                        this.bannerOptions.onAnimationStart(index, targetIndex, extraInfo);
-//                    }
+
                     this.canRespTouch = false;
                     let offset = extraInfo.currentOffset;
                     let targetOffset = extraInfo.targetOffset
@@ -466,9 +462,7 @@ public class Banner {
             .onAnimationEnd({
                 index, extraInfo =>
 
-//                  if (this.bannerOptions.onAnimationEnd) {
-//                    this.bannerOptions.onAnimationEnd(index, extraInfo);
-//                  }
+
                   this.canRespTouch = true;
             })
         }
