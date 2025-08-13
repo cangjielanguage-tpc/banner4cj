@@ -3,25 +3,43 @@
  */
 package cjbanner.indicator
 
-internal import ohos.base.*
-internal import ohos.component.*
-internal import ohos.state_manage.*
-internal import ohos.display.*
 import ohos.state_macro_manage.*
 import std.math.*
 import ohos.hilog.*
-import cjbanner.IndicatorConfig
+import cjbanner.config.IndicatorConfig
+
+
+struct  Point {
+    var x: Float64 = 0.0
+    var y: Float64 = 0.0
+
+    init(x: Float64, y: Float64) {
+        this.x = x
+        this.y = y
+    }
+}
+
+struct Rect {
+    var x: Float64 = 0.0
+    var y: Float64 = 0.0
+    var width: Float64 = 0.0
+    var height: Float64 = 0.0
+
+    init(x: Float64, y: Float64, width: Float64, height: Float64) {
+        this.x = x
+        this.y = y
+        this.width = width
+        this.height = height
+    }
+}
 
 @Component
-public class CircleIndicator {
+public class RectFIndicator {
     private var settings: RenderingContextSettings = RenderingContextSettings(antialias: true)
     private var context2D: CanvasRenderingContext2D = CanvasRenderingContext2D(this.settings)
-
     @Watch[watchIndicatorConfig]
     @Link
     var indicatorConfig: IndicatorConfig
-
-    let PADDING_HEIGHT: Float64 = 4.0
 
     var undefinedFunction: ?() -> Unit = None
     private var canvasHasReady: Bool = false
@@ -41,7 +59,7 @@ public class CircleIndicator {
         this.calculateCompWH()
     }
 
-    protected override func aboutToAppear() {
+    public override func aboutToAppear() {
         this.calculateCompWH()
     }
 
@@ -57,9 +75,12 @@ public class CircleIndicator {
             }
         ).onAreaChange(
             {
-                old, new =>
-                this.currentWidth = new.width
-                this.currentHeight = new.height
+                oldValue, newValue =>
+                this.currentWidth = newValue.width
+                this.currentHeight = newValue.height
+                Hilog.debug(0x00, "RectFIndicator",
+                    "dodo onAreaChange  this.currentWidth=${this.currentWidth}   this.currentHeight=${ this.currentHeight}"
+                )
                 this.drawIndicatorExecute()
             }
         ).width(this.compWidth).height(this.compHeight)
@@ -67,16 +88,10 @@ public class CircleIndicator {
 
     // 计算组件宽高
     func calculateCompWH() {
-        let mNormalRadius = this.indicatorConfig.getNormalWidth()
-        let mSelectedRadius = this.indicatorConfig.getSelectedWidth()
-        //考虑当 选中和默认 的大小不一样的情况
-        let calculateHeight = max(mSelectedRadius, mNormalRadius)
-        //间距*（总数-1）+选中宽度+默认宽度*（总数-1）
-        let width = this.indicatorConfig.getIndicatorSpace() + Float64(this.indicatorConfig.indicatorSize - 1) *
-            this.indicatorConfig.getIndicatorSpace() + this.indicatorConfig.getSelectedWidth() +
-            this.indicatorConfig.getNormalWidth() * Float64(this.indicatorConfig.indicatorSize - 1)
-        this.compWidth = width
-        this.compHeight = calculateHeight + this.PADDING_HEIGHT
+        let space = this.indicatorConfig.getIndicatorSpace() * Float64(this.indicatorConfig.getIndicatorSize() - 1)
+        let normal = this.indicatorConfig.getNormalWidth() * Float64(this.indicatorConfig.getIndicatorSize() - 1)
+        this.compWidth = space + normal + this.indicatorConfig.getSelectedWidth()
+        this.compHeight = this.indicatorConfig.getHeight()
 
         if (this.compWidth == this.lastCompWidth && this.compHeight == this.lastCompHeight) {
             this.drawIndicatorExecute()
@@ -84,9 +99,8 @@ public class CircleIndicator {
 
         this.lastCompHeight = this.compHeight
         this.lastCompWidth = this.compWidth
-
-        Hilog.debug(0x0000, "CircleIndicator",
-            "dodo onAreaChange  this.compWidth=${this.compWidth} ${this.compHeight} this.compHeight")
+        Hilog.debug(0x00, "RectFIndicator",
+            "dodo onAreaChange  this.compWidth=${this.compWidth} this.compHeight=${this.compHeight}")
     }
 
     /**
@@ -105,47 +119,56 @@ public class CircleIndicator {
     }
 
     func drawIndicatorExecute() {
-        this.runNextFunction(this.drawIndicator)
+        this.runNextFunction(drawIndicator)
     }
 
     func drawIndicator(): Unit {
         this.context2D.clearRect(0.0, 0.0, this.currentWidth, this.currentHeight)
+
         let count = this.indicatorConfig.getIndicatorSize()
         if (count <= 1) {
             return
         }
-        var left: Float64 = this.indicatorConfig.getIndicatorSpace() / 2.0
+        var left: Float64 = 0.0
         for (i in 0..count) {
             let color = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
                 this.indicatorConfig.getSelectedColor()
             } else {
                 this.indicatorConfig.getNormalColor()
             }
-
             let indicatorWidth = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
                 this.indicatorConfig.getSelectedWidth()
             } else {
                 this.indicatorConfig.getNormalWidth()
             }
 
-            let radius: Float64 = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
-                Float64(this.indicatorConfig.getSelectedWidth()) / 2.0
-            } else {
-                Float64(this.indicatorConfig.getNormalWidth()) / 2.0
-            }
-
             this.context2D.beginPath()
             this.context2D.fillStyle(color)
+            this.context2D.strokeStyle(color)
+            let rect = Rect(left, 0.0, Float64(indicatorWidth), Float64(this.indicatorConfig.getHeight()))
+            this.drawRoundedRect(rect, this.indicatorConfig.getRadius(), this.context2D)
 
-            let centerX = Float64(left) + radius
-            let maxRadius = max(this.indicatorConfig.getSelectedWidth(), this.indicatorConfig.getNormalWidth())
-
-            Hilog.debug(0x0000, "CircleIndicator", "dodo centerX=${centerX}  maxRadius=${maxRadius}  radius= $radius{}")
-            this.context2D.arc(centerX, (maxRadius / 2.0 + this.PADDING_HEIGHT / 2.0), radius, 0.0, 2.0 * Float64.PI,
-                anticlockwise: false)
             this.context2D.fill()
 
-            left = left + indicatorWidth + this.indicatorConfig.getIndicatorSpace()
+            left = left + Float64(indicatorWidth) + Float64(this.indicatorConfig.getIndicatorSpace())
         }
+    }
+
+    func drawRoundedRect(rect: Rect, r: Float64, ctx: CanvasRenderingContext2D) {
+        let ptA = Point(rect.x + r, rect.y)
+        let ptB = Point(rect.x + rect.width, rect.y)
+        let ptC = Point(rect.x + rect.width, rect.y + rect.height)
+        let ptD = Point(rect.x, rect.y + rect.height)
+        let ptE = Point(rect.x, rect.y)
+
+        ctx.beginPath()
+
+        ctx.moveTo(ptA.x, ptA.y)
+        ctx.arcTo(ptB.x, ptB.y, ptC.x, ptC.y, r)
+        ctx.arcTo(ptC.x, ptC.y, ptD.x, ptD.y, r)
+        ctx.arcTo(ptD.x, ptD.y, ptE.x, ptE.y, r)
+        ctx.arcTo(ptE.x, ptE.y, ptA.x, ptA.y, r)
+
+        ctx.stroke()
     }
 }

@@ -1,7 +1,11 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
  */
-package cjbanner
+package cjbanner.config
+
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
 
 public class BannerConfig {
     public static let IS_AUTO_LOOP: Bool = true

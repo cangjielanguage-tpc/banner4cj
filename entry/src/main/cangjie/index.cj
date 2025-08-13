@@ -1,6 +1,3 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
- */
 package ohos_app_cangjie_entry
 
 internal import ohos.base.*
@@ -30,7 +27,7 @@ class RouterBean {
 
 @Entry
 @Component
-class MyView {
+class EntryView {
     var routerNumber: Array<Int32> = [0, 1, 2]
     var routerArr: Array<RouterBean> = [RouterBean("BannerConfigPage", "配置banner"),
         RouterBean("IndicatorConfigPage", "配置指示器"), RouterBean("BannerSamplePage", "常见场景")]
@@ -43,17 +40,27 @@ class MyView {
                     this.routerArr,
                     itemGeneratorFunc: {
                         item: RouterBean, _: Int64 => ListItem() {
-                            Button(item.getName()).width(80.percent).height(40).fontSize(26.vp).onClick(
-                                {
-                                    event =>
-                                    Router.push(url: item.getRouter())
-                                    PromptAction.showToast(message: item.getName())
-                                }
-                            )
+                            Column(5) {
+                                Button(item.getName())
+                                    .width(80.percent)
+                                    .height(40)
+                                    .fontSize(26.vp)
+                                    .onClick(
+                                        {
+                                            event =>
+                                            Router.push(url: item.getRouter())
+                                            PromptAction.showToast(message: item.getName())
+                                        }
+                                    )
+                            }
+                                .width(100.percent)
+                                .direction(Direction.Rtl)
                         }
                     }
                 )
             }
-        }.width(100.percent).height(100.percent)
+        }
+            .width(100.percent)
+            .height(100.percent)
     }
 }
