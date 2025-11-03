@@ -45,6 +45,7 @@ class EntryView {
                                     .width(80.percent)
                                     .height(40)
                                     .fontSize(26.vp)
+                                    .id(item.getName())
                                     .onClick(
                                         {
                                             event =>

@@ -13,7 +13,7 @@
 
 [profile]
   build = {incremental = true, lto = ""}
-  customized-option = {debug = "-g -Woff all -Won apilevel-check", release = "--fast-math -O2 -s -Woff all -Won apilevel-check"}
+  customized-option = {withCoverage = "--cfg=\"coverage=true\"", debug = "-g -Woff all -Won apilevel-check", release = "--fast-math -O2 -s -Woff all -Won apilevel-check"}
   test = {}
 
 [target.aarch64-linux-ohos]

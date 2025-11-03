@@ -18,6 +18,7 @@
   [profile.customized-option]
     debug = "-g -Woff all -Won apilevel-check"
     release = "--fast-math -O2 -s -Woff all -Won apilevel-check"
+    withCoverage = "--cfg=\"coverage=true\""
   [profile.test]
 
 [target]
