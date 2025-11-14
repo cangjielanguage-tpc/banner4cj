@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "banner",
+        "License": "Apache License 2.0",
+        "License File": "https://github.com/youth5201314/banner",
+        "Version Number": "2.0.0",
+        "Owner" : "youth5201314"
+        "Upstream URL": "https://github.com/youth5201314/banner",
+        "Description": "🔥🔥🔥Banner 2.0 来了！Android广告图片轮播控件，内部基于ViewPager2实现，Indicator和UI都可以自定义"
+    }
+]
