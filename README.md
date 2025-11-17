@@ -50,7 +50,7 @@ banner4cj 是一个banner库，常用于广告图片轮播场景。它是一个�
 
 ```shell
    1.下载源码 
-   git clone git@gitcode.com:Cangjie-TPC/banner4cj.git
+   git clone https://gitcode.com/Cangjie-TPC/banner4cj.git
    
    2.引用源码
    复制cjbanner模块,粘贴到自身项目根级目录,并在cjpm.toml中添加依赖
@@ -68,7 +68,7 @@ banner4cj 是一个banner库，常用于广告图片轮播场景。它是一个�
 
 ```shell
    1.下载源码 
-   git clone git@gitcode.com:Cangjie-TPC/banner4cj.git
+   git clone https://gitcode.com/Cangjie-TPC/banner4cj.git
    
    2.har包编译
    选中cjbanner模块,点击 Build -> Make Module 'cjbanner' 等待编译完成
@@ -271,9 +271,7 @@ class BannerSamplePage {
 ## 约束与限制
 在下述版本验证通过：
 
-    DevEco Studio 5.1.1 Release
     Cangjie Support Plugin 5.1.1.840
-    Cangjie Compiler: 1.0.3 (cjnative)
 
 ## 开源协议
 
