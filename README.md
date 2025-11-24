@@ -56,8 +56,7 @@ banner4cj 是一个banner库，常用于广告图片轮播场景。它是一个�
    复制cjbanner模块,粘贴到自身项目根级目录,并在cjpm.toml中添加依赖
    
     [dependencies.cjbanner]
-       path = "../../../../cjbanner/src/main/cangjie"
-       version = "1.0.1"
+       path = "../cjbanner"
       
    3.使用源码
    import cjbanner.*
