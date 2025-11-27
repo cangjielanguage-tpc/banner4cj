@@ -285,9 +285,9 @@ public class AnimatedConfig {
      *
      * 返回值 Unit
      */   
-    public init(AlphaPage_minAlpha: UInt32, DepthPage_minScale: UInt32, MZScaleIn_minScale: Int64,
-        RotateDownPage_maxRotate: Int64, RotateUpPage_maxRotate: Int64, RotateY_maxRotate: Int64,
-        ScaleIn_minScale: Int64, ZoomOutPage_minScale: Int64, ZoomOutPage_minAlpha: Int64): Unit
+    public init(AlphaPage_minAlpha!: Float32, DepthPage_minScale!: Float32, MZScaleIn_minScale!: Float32,
+        RotateDownPage_maxRotate!: Int64, RotateUpPage_maxRotate!: Int64, RotateY_maxRotate!: Int64,
+        ScaleIn_minScale!: Float32, ZoomOutPage_minScale!: Float32, ZoomOutPage_minAlpha!: Float32): Unit
 }
 ```
 
