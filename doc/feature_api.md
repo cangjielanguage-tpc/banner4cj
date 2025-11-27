@@ -440,18 +440,6 @@ public enum AnimatedEnum <: Equatable<AnimatedEnum> {
      * 
      * 返回值 Int64 - 动画效果index
      */   
-    public func value(): Int64 {
-        return match (this) {
-            case NonePage => 0
-            case AlphaPage => 1
-            case DepthPage => 2
-            case MZScaleIn => 3
-            case RotateDownPage => 4
-            case RotateUpPage => 5
-            case RotateY => 6
-            case ScaleIn => 7
-            case ZoomOutPage => 8
-        }
-    }
+    public func value(): Int64
 }
 ```
