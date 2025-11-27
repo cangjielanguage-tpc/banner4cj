@@ -235,6 +235,20 @@ public class BannerOptions {
      * 动画效果 
      */ 
     var animatedEnum: AnimatedEnum = AnimatedEnum.NonePage
+    
+    /*
+     * 设置动画配置类
+     * 
+     * 参数 config - AnimatedConfig对象
+     */
+    public func setAnimatedConfig(config: ?AnimatedConfig): Unit
+    
+    /*
+     * 设置动画类型
+     * 
+     * 参数 animatedType - 动画类型
+     */
+    public func setAnimatedEnum(animatedType: ?AnimatedEnum): Unit
 }
 ```
 
