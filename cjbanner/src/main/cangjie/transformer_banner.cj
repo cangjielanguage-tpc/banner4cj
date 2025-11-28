@@ -265,7 +265,6 @@ public class TransformerBanner {
 
         var matrix = Matrix4
             .identity()
-
             .scale(ScaleOption(x: scaleX, y: scaleY, centerX: scaleCenterX, centerY: scaleCenterY))
             .rotate(
                 RotateOption(x: rotateX, y: rotateY, z: rotateZ, centerX: Float32(rotateCenterX), centerY: Float32(rotateCenterY),
@@ -2518,8 +2517,6 @@ public class TransformerBanner {
             (1.0 - this.mZoomOutMinAlpha)
 
         this.initMatrix4()
-
-//        this.initMatrix4()
     }
 
     func zoomOutPageNormalStatus() {

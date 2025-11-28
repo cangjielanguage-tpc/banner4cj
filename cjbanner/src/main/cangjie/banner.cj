@@ -13,9 +13,6 @@ import std.collection.*
 import ohos.hilog.*
 import cjbanner.transformer.*
 
-/**
- * Created on 2024/10/7
- */
 public class BannerMargin {
     var left: Float32
     var right: Float32
