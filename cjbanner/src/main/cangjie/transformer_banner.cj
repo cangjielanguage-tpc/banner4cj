@@ -187,7 +187,7 @@ public class TransformerBanner {
 
     }
 
-    public override func aboutToAppear() {
+    public override func aboutToAppear(): Unit {
         this.animatedConfigInit()
         this.initAlphaFirst = true
         this.initDepthFirst = true

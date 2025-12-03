@@ -206,12 +206,12 @@ public class Banner {
         this.transforms.set(tempTransforms)
     }
 
-    public override func aboutToAppear() {
+    public override func aboutToAppear(): Unit {
         this.userBannerConfig()
         this.userBannerData()
     }
 
-    public override func aboutToDisappear() {
+    public override func aboutToDisappear(): Unit {
     }
 
     func watchUserData() {

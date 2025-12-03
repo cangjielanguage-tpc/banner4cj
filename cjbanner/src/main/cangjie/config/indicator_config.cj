@@ -35,7 +35,7 @@ public class IndicatorConfig {
         return this.indicatorSize
     }
 
-    public func setIndicatorSize(indicatorSize: Int64) {
+    public func setIndicatorSize(indicatorSize: Int64): Unit {
         this.indicatorSize = indicatorSize
     }
 
@@ -43,7 +43,7 @@ public class IndicatorConfig {
         return this.normalColor
     }
 
-    public func setNormalColor(normalColor: Color) {
+    public func setNormalColor(normalColor: Color): Unit {
         this.normalColor = normalColor
     }
 
@@ -51,7 +51,7 @@ public class IndicatorConfig {
         return this.selectedColor
     }
 
-    public func setSelectedColor(selectedColor: Color) {
+    public func setSelectedColor(selectedColor: Color): Unit {
         this.selectedColor = selectedColor
     }
 
@@ -59,7 +59,7 @@ public class IndicatorConfig {
         return this.indicatorSpace
     }
 
-    public func setIndicatorSpace(indicatorSpace: Float64) {
+    public func setIndicatorSpace(indicatorSpace: Float64): Unit {
         this.indicatorSpace = indicatorSpace
     }
 
@@ -67,7 +67,7 @@ public class IndicatorConfig {
         return this.currentPosition
     }
 
-    public func setCurrentPosition(currentPosition: Int32) {
+    public func setCurrentPosition(currentPosition: Int32): Unit {
         this.currentPosition = currentPosition
     }
 
@@ -75,7 +75,7 @@ public class IndicatorConfig {
         return this.normalWidth
     }
 
-    public func setNormalWidth(normalWidth: Float64) {
+    public func setNormalWidth(normalWidth: Float64): Unit {
         this.normalWidth = normalWidth
     }
 
@@ -83,7 +83,7 @@ public class IndicatorConfig {
         return this.selectedWidth
     }
 
-    public func setSelectedWidth(selectedWidth: Float64) {
+    public func setSelectedWidth(selectedWidth: Float64): Unit {
         this.selectedWidth = selectedWidth
     }
 
@@ -91,7 +91,7 @@ public class IndicatorConfig {
         return this.radius
     }
 
-    public func setRadius(radius: Float64) {
+    public func setRadius(radius: Float64): Unit {
         this.radius = radius
     }
 
@@ -99,11 +99,11 @@ public class IndicatorConfig {
         return this.height
     }
 
-    public func setHeight(height: Float64) {
+    public func setHeight(height: Float64): Unit {
         this.height = height
     }
 
-    public func setSelectPixelMap(select: ?PixelMap) {
+    public func setSelectPixelMap(select: ?PixelMap): Unit {
         this.selectPixelMap = select
     }
 
@@ -111,7 +111,7 @@ public class IndicatorConfig {
         this.selectPixelMap
     }
 
-    public func setNormalPixelMap(normal: ?PixelMap) {
+    public func setNormalPixelMap(normal: ?PixelMap): Unit {
         this.normalPixelMap = normal
     }
 

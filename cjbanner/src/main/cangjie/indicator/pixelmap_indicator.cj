@@ -20,7 +20,7 @@ public class PixelMapIndicator {
         this.calculateCompWH()
     }
 
-    public override func aboutToAppear() {
+    public override func aboutToAppear(): Unit {
         this.calculateCompWH()
     }
 

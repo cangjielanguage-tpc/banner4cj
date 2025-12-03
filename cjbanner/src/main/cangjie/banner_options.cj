@@ -70,11 +70,11 @@ public class BannerOptions {
         this.onChange = onChange
     }
 
-    public func setAnimatedConfig(config: AnimatedConfig) {
+    public func setAnimatedConfig(config: AnimatedConfig): Unit {
         this.animatedConfig = config
     }
 
-    public func setAnimatedEnum(animatedType: AnimatedEnum) {
+    public func setAnimatedEnum(animatedType: AnimatedEnum): Unit {
         this.animatedEnum = animatedType
     }
 }
