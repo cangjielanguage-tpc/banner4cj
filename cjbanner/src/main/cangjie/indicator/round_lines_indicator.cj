@@ -50,12 +50,9 @@ public class RoundLinesIndicator {
             }
         ).onAreaChange(
             {
-                oldValue, newValue =>
+                roundOldValue, newValue =>
                 this.currentWidth = newValue.width
                 this.currentHeight = newValue.height
-                Hilog.debug(0x00, "RectFIndicator",
-                    "dodo onAreaChange  this.currentWidth=${this.currentWidth}   this.currentHeight=${ this.currentHeight}"
-                )
                 this.drawIndicatorExecute()
             }
         ).width(this.compWidth).height(this.compHeight)
@@ -106,7 +103,7 @@ public class RoundLinesIndicator {
         this.context2D.beginPath()
         this.context2D.fillStyle(this.indicatorConfig.getNormalColor())
         var rectF = Rect(0.0, 0.0, this.currentWidth, this.currentHeight)
-        this.drawRoundedRect(rectF, this.indicatorConfig.getRadius(), this.context2D)
+        this.drawRoundedRound(rectF, this.indicatorConfig.getRadius(), this.context2D)
         this.context2D.fill()
 
         let left = 0
@@ -122,27 +119,27 @@ public class RoundLinesIndicator {
             var left = Float64(this.indicatorConfig.getCurrentPosition()) * this.indicatorConfig.getSelectedWidth()
             let rectF = Rect(Float64(left), 0.0, Float64(this.indicatorConfig.getSelectedWidth()),
                 Float64(this.indicatorConfig.getHeight()))
-            this.drawRoundedRect(rectF, this.indicatorConfig.getRadius(), this.context2D)
+            this.drawRoundedRound(rectF, this.indicatorConfig.getRadius(), this.context2D)
 
             this.context2D.fill()
         }
     }
 
-    func drawRoundedRect(rect: Rect, r: Float64, ctx: CanvasRenderingContext2D) {
+    func drawRoundedRound(rect: Rect, r: Float64, ctx2D: CanvasRenderingContext2D) {
         let ptA = Point(rect.x + r, rect.y)
         let ptB = Point(rect.x + rect.width, rect.y)
         let ptC = Point(rect.x + rect.width, rect.y + rect.height)
         let ptD = Point(rect.x, rect.y + rect.height)
         let ptE = Point(rect.x, rect.y)
 
-        ctx.beginPath()
+        ctx2D.beginPath()
 
-        ctx.moveTo(ptA.x, ptA.y)
-        ctx.arcTo(ptB.x, ptB.y, ptC.x, ptC.y, r)
-        ctx.arcTo(ptC.x, ptC.y, ptD.x, ptD.y, r)
-        ctx.arcTo(ptD.x, ptD.y, ptE.x, ptE.y, r)
-        ctx.arcTo(ptE.x, ptE.y, ptA.x, ptA.y, r)
+        ctx2D.moveTo(ptA.x, ptA.y)
+        ctx2D.arcTo(ptB.x, ptB.y, ptC.x, ptC.y, r)
+        ctx2D.arcTo(ptC.x, ptC.y, ptD.x, ptD.y, r)
+        ctx2D.arcTo(ptD.x, ptD.y, ptE.x, ptE.y, r)
+        ctx2D.arcTo(ptE.x, ptE.y, ptA.x, ptA.y, r)
 
-        ctx.stroke()
+        ctx2D.stroke()
     }
 }

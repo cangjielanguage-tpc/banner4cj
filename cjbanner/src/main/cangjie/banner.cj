@@ -229,7 +229,7 @@ public class Banner {
                     Swiper(this.swiperController) {
                     ForEach(this.data,
                         itemGeneratorFunc: {
-                            element: BannerBean, index: Int64 => TransformerBanner(data: this.data, index: index,
+                            element: BannerBean, dotIndex: Int64 => TransformerBanner(data: this.data, index: dotIndex,
                                 verticalMode: this.vertical, bannerPreMargin: this.bannerMargin,
                                 supportAnimatedEnum: this.animatedEnum, transforms: this.transforms,
                                 bannerContent: this.bannerContent, animatedConfig: this.animatedConfig)
@@ -238,8 +238,8 @@ public class Banner {
                     .index(this.currentPosition)
                     .prevMargin(Float64(this.bannerMargin.left).vp)
                     .nextMargin(Float64(this.bannerMargin.right).vp)
-                    .autoPlay(this.autoPlay)
                     .vertical(this.vertical)
+                    .autoPlay(this.autoPlay)
                     .disableSwipe(this.disableSwipe)
                     .curve(this.curve)
                     .duration(this.duration)
@@ -249,35 +249,35 @@ public class Banner {
                     .loop(this.loop)
                     .onAreaChange(
                         {
-                            oldValue, newValue =>
-                            this.swiperWidth = Float32(newValue.width)
-                            this.swiperHeight = Float32(newValue.height)
+                            dotOldValue, dotNewValue =>
+                            this.swiperWidth = Float32(dotNewValue.width)
+                            this.swiperHeight = Float32(dotNewValue.height)
                             this.resolveBoundValue()
 
                         }
                     )
                     .onChange(
                         {
-                            index =>
-                            this.bannerOptions.onChange(index)
+                            dotIndex =>
+                            this.bannerOptions.onChange(dotIndex)
                             match (animatedEnum) {
                                 case AnimatedEnum.ScaleIn =>
                                     let offset = this.bannerMargin.left
                                     // offset > 0 左滑动, offset < 0 右滑动
-                                    let touchIndex: Int64 = Int64(index)
+                                    let dotTouchIndex: Int64 = Int64(dotIndex)
 
                                     var preIndex: Int64 = 0
                                     var nextIndex: Int64 = 0
                                     // 极限值处理
-                                    if (touchIndex == 0) {
+                                    if (dotTouchIndex == 0) {
                                         preIndex = this.data.size - 1
-                                        nextIndex = touchIndex + 1
-                                    } else if (touchIndex == this.data.size - 1) {
-                                        preIndex = touchIndex - 1
+                                        nextIndex = dotTouchIndex + 1
+                                    } else if (dotTouchIndex == this.data.size - 1) {
+                                        preIndex = dotTouchIndex - 1
                                         nextIndex = 0
                                     } else {
-                                        preIndex = touchIndex - 1
-                                        nextIndex = touchIndex + 1
+                                        preIndex = dotTouchIndex - 1
+                                        nextIndex = dotTouchIndex + 1
                                     }
                                     if (preIndex < 0) {
                                         preIndex = 0
@@ -303,24 +303,24 @@ public class Banner {
                             // offset > 0 左滑动, offset < 0 右滑动
                             let touchIndex = Int64(this.currentPosition)
 
-                            var preIndex = 0
+                            var dotPreIndex = 0
                             var nextIndex = 0
                             // 极限值处理
                             if (touchIndex == 0) {
-                                preIndex = this.data.size - 1
+                                dotPreIndex = this.data.size - 1
                                 nextIndex = touchIndex + 1
                             } else if (touchIndex == this.data.size - 1) {
-                                preIndex = touchIndex - 1
+                                dotPreIndex = touchIndex - 1
                                 nextIndex = 0
                             } else {
-                                preIndex = touchIndex - 1
+                                dotPreIndex = touchIndex - 1
                                 nextIndex = touchIndex + 1
                             }
-                            if (preIndex < 0) {
-                                preIndex = 0
+                            if (dotPreIndex < 0) {
+                                dotPreIndex = 0
                             }
-                            if (preIndex > this.data.size - 1) {
-                                preIndex = this.data.size - 1
+                            if (dotPreIndex > this.data.size - 1) {
+                                dotPreIndex = this.data.size - 1
                             }
                             if (nextIndex < 0) {
                                 nextIndex = 0
@@ -340,24 +340,24 @@ public class Banner {
                       // offset > 0 左滑动, offset < 0 右滑动
                       let touchIndex: Int64 = Int64(index)
 
-                      var preIndex = 0;
+                      var dotPreIndex = 0;
                       var nextIndex = 0;
                       // 极限值处理
                       if (touchIndex == 0) {
-                        preIndex = this.data.size - 1;
+                        dotPreIndex = this.data.size - 1;
                         nextIndex = touchIndex + 1;
                       } else if (touchIndex == this.data.size - 1) {
-                        preIndex = touchIndex - 1;
+                        dotPreIndex = touchIndex - 1;
                         nextIndex = 0;
                       } else {
-                        preIndex = touchIndex - 1;
+                        dotPreIndex = touchIndex - 1;
                         nextIndex = touchIndex + 1;
                       }
-                      if (preIndex < 0) {
-                        preIndex = 0
+                      if (dotPreIndex < 0) {
+                        dotPreIndex = 0
                       }
-                      if (preIndex > this.data.size - 1) {
-                        preIndex = this.data.size - 1
+                      if (dotPreIndex > this.data.size - 1) {
+                        dotPreIndex = this.data.size - 1
                       }
                       if (nextIndex < 0) {
                         nextIndex = 0
@@ -369,7 +369,7 @@ public class Banner {
                       let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
                       // 百分比为负 当前页面向右滑动
                       for (i in 0..this.transforms.size) {
-                        if (i == preIndex || i == nextIndex || i == touchIndex) {
+                        if (i == dotPreIndex || i == nextIndex || i == touchIndex) {
 
                             var itemWidth = this.swiperWidth;
                             var itemHeight = this.swiperHeight;
@@ -381,7 +381,7 @@ public class Banner {
                             }
                             let emptyTransform = TransformInfo(pageWidth: itemWidth, pageHeight: itemHeight, currentOffset: Int64(offset), targetOffset: 0,
                                 startIndex: 0, targetIndex: 0, targetPreIndex: 0, targetNextIndex: 0, transformType: TransformType.GESTURE,
-                                bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: touchIndex, touchPreIndex: preIndex, touchNextIndex: nextIndex)
+                                bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: touchIndex, touchPreIndex: dotPreIndex, touchNextIndex: nextIndex)
 
                             tempTransValue.add(emptyTransform)
 
@@ -404,24 +404,24 @@ public class Banner {
                         let targetOffset = extraInfo.targetOffset
                         // offset > 0 左滑动, offset < 0 右滑动
                         let endIndex = Int64(targetIndex);
-                        var preIndex = 0;
+                        var dotPreIndex = 0;
                         var nextIndex = 0;
                         // 极限值处理
                         if (endIndex == 0) {
-                            preIndex = this.data.size - 1;
+                            dotPreIndex = this.data.size - 1;
                             nextIndex = endIndex + 1;
                         } else if (endIndex == this.data.size - 1) {
-                            preIndex = endIndex - 1;
+                            dotPreIndex = endIndex - 1;
                             nextIndex = 0;
                         } else {
-                            preIndex = endIndex - 1;
+                            dotPreIndex = endIndex - 1;
                             nextIndex = endIndex + 1;
                         }
-                        if (preIndex < 0) {
-                            preIndex = 0
+                        if (dotPreIndex < 0) {
+                            dotPreIndex = 0
                         }
-                        if (preIndex > this.data.size - 1) {
-                            preIndex = this.data.size - 1
+                        if (dotPreIndex > this.data.size - 1) {
+                            dotPreIndex = this.data.size - 1
                         }
                         if (nextIndex < 0) {
                             nextIndex = 0
@@ -431,7 +431,7 @@ public class Banner {
                         }
                         let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
                         for (i in 0..this.transforms.size) {
-                            if (i == preIndex || i == nextIndex || i == endIndex) {
+                            if (i == dotPreIndex || i == nextIndex || i == endIndex) {
                                 var itemWidth = this.swiperWidth;
                                 var itemHeight = this.swiperHeight;
                                 if (this.vertical) {
@@ -439,7 +439,7 @@ public class Banner {
                                     itemHeight = this.swiperWidth;
                                 }
                                 let emptyTransform = TransformInfo(pageWidth: itemWidth, pageHeight: itemHeight, currentOffset: Int64(offset), targetOffset: Int64(targetOffset),
-                                    startIndex: Int64(index), targetIndex: Int64(targetIndex), targetPreIndex: preIndex, targetNextIndex: nextIndex, transformType: TransformType.ANIMATE,
+                                    startIndex: Int64(index), targetIndex: Int64(targetIndex), targetPreIndex: dotPreIndex, targetNextIndex: nextIndex, transformType: TransformType.ANIMATE,
                                     bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: 0, touchPreIndex: 0, touchNextIndex: 0)
                                 tempTransValue.add(emptyTransform)
                             } else {
@@ -460,7 +460,7 @@ public class Banner {
                 Swiper(this.swiperController) {
                     ForEach(this.data,
                         itemGeneratorFunc: {
-                            element: BannerBean, index: Int64 => TransformerBanner(data: this.data, index: index,
+                            element: BannerBean, digIndex: Int64 => TransformerBanner(data: this.data, index: digIndex,
                                 verticalMode: this.vertical, bannerPreMargin: this.bannerMargin,
                                 supportAnimatedEnum: this.animatedEnum, transforms: this.transforms,
                                 bannerContent: this.bannerContent, animatedConfig: this.animatedConfig)
@@ -469,10 +469,10 @@ public class Banner {
                     .index(this.currentPosition)
                     .prevMargin(Float64(this.bannerMargin.left).vp)
                     .nextMargin(Float64(this.bannerMargin.right).vp)
+                    .curve(this.curve)
                     .autoPlay(this.autoPlay)
                     .vertical(this.vertical)
                     .disableSwipe(this.disableSwipe)
-                    .curve(this.curve)
                     .duration(this.duration)
                     // 优先考虑bool为false不设置情况, 如果bool设置true, 没有设置dot和dig则为bool值, bool设置了并且设置了dot或者dig以具体设置为准
                     .indicator(this.indicator.dig.getOrThrow())
@@ -480,7 +480,7 @@ public class Banner {
                     .loop(this.loop)
                     .onAreaChange(
                         {
-                            oldValue, newValue =>
+                            digOldValue, newValue =>
                             this.swiperWidth = Float32(newValue.width)
                             this.swiperHeight = Float32(newValue.height)
                             this.resolveBoundValue()
@@ -497,24 +497,24 @@ public class Banner {
                                     // offset > 0 左滑动, offset < 0 右滑动
                                     let touchIndex: Int64 = Int64(index)
 
-                                    var preIndex: Int64 = 0
+                                    var digPreIndex: Int64 = 0
                                     var nextIndex: Int64 = 0
                                     // 极限值处理
                                     if (touchIndex == 0) {
-                                        preIndex = this.data.size - 1
+                                        digPreIndex = this.data.size - 1
                                         nextIndex = touchIndex + 1
                                     } else if (touchIndex == this.data.size - 1) {
-                                        preIndex = touchIndex - 1
+                                        digPreIndex = touchIndex - 1
                                         nextIndex = 0
                                     } else {
-                                        preIndex = touchIndex - 1
+                                        digPreIndex = touchIndex - 1
                                         nextIndex = touchIndex + 1
                                     }
-                                    if (preIndex < 0) {
-                                        preIndex = 0
+                                    if (digPreIndex < 0) {
+                                        digPreIndex = 0
                                     }
-                                    if (preIndex > this.data.size - 1) {
-                                        preIndex = this.data.size - 1
+                                    if (digPreIndex > this.data.size - 1) {
+                                        digPreIndex = this.data.size - 1
                                     }
                                     if (nextIndex < 0) {
                                         nextIndex = 0
@@ -534,24 +534,24 @@ public class Banner {
                             // offset > 0 左滑动, offset < 0 右滑动
                             let touchIndex = Int64(this.currentPosition)
 
-                            var preIndex = 0
+                            var digPreIndex = 0
                             var nextIndex = 0
                             // 极限值处理
                             if (touchIndex == 0) {
-                                preIndex = this.data.size - 1
+                                digPreIndex = this.data.size - 1
                                 nextIndex = touchIndex + 1
                             } else if (touchIndex == this.data.size - 1) {
-                                preIndex = touchIndex - 1
+                                digPreIndex = touchIndex - 1
                                 nextIndex = 0
                             } else {
-                                preIndex = touchIndex - 1
+                                digPreIndex = touchIndex - 1
                                 nextIndex = touchIndex + 1
                             }
-                            if (preIndex < 0) {
-                                preIndex = 0
+                            if (digPreIndex < 0) {
+                                digPreIndex = 0
                             }
-                            if (preIndex > this.data.size - 1) {
-                                preIndex = this.data.size - 1
+                            if (digPreIndex > this.data.size - 1) {
+                                digPreIndex = this.data.size - 1
                             }
                             if (nextIndex < 0) {
                                 nextIndex = 0
@@ -571,24 +571,24 @@ public class Banner {
                       // offset > 0 左滑动, offset < 0 右滑动
                       let touchIndex: Int64 = Int64(index)
 
-                      var preIndex = 0;
+                      var digPreIndex = 0;
                       var nextIndex = 0;
                       // 极限值处理
                       if (touchIndex == 0) {
-                        preIndex = this.data.size - 1;
+                        digPreIndex = this.data.size - 1;
                         nextIndex = touchIndex + 1;
                       } else if (touchIndex == this.data.size - 1) {
-                        preIndex = touchIndex - 1;
+                        digPreIndex = touchIndex - 1;
                         nextIndex = 0;
                       } else {
-                        preIndex = touchIndex - 1;
+                        digPreIndex = touchIndex - 1;
                         nextIndex = touchIndex + 1;
                       }
-                      if (preIndex < 0) {
-                        preIndex = 0
+                      if (digPreIndex < 0) {
+                        digPreIndex = 0
                       }
-                      if (preIndex > this.data.size - 1) {
-                        preIndex = this.data.size - 1
+                      if (digPreIndex > this.data.size - 1) {
+                        digPreIndex = this.data.size - 1
                       }
                       if (nextIndex < 0) {
                         nextIndex = 0
@@ -601,7 +601,7 @@ public class Banner {
                       let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
                       // 百分比为负 当前页面向右滑动
                       for (i in 0..this.transforms.size) {
-                        if (i == preIndex || i == nextIndex || i == touchIndex) {
+                        if (i == digPreIndex || i == nextIndex || i == touchIndex) {
 
                             var itemWidth = this.swiperWidth;
                             var itemHeight = this.swiperHeight;
@@ -613,7 +613,7 @@ public class Banner {
                             }
                             let emptyTransform = TransformInfo(pageWidth: itemWidth, pageHeight: itemHeight, currentOffset: Int64(offset), targetOffset: 0,
                                 startIndex: 0, targetIndex: 0, targetPreIndex: 0, targetNextIndex: 0, transformType: TransformType.GESTURE,
-                                bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: touchIndex, touchPreIndex: preIndex, touchNextIndex: nextIndex)
+                                bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: touchIndex, touchPreIndex: digPreIndex, touchNextIndex: nextIndex)
 
                             tempTransValue.add(emptyTransform)
 
@@ -636,24 +636,24 @@ public class Banner {
                         let targetOffset = extraInfo.targetOffset
                         // offset > 0 左滑动, offset < 0 右滑动
                         let endIndex = Int64(targetIndex);
-                        var preIndex = 0;
+                        var digPreIndex = 0;
                         var nextIndex = 0;
                         // 极限值处理
                         if (endIndex == 0) {
-                            preIndex = this.data.size - 1;
+                            digPreIndex = this.data.size - 1;
                             nextIndex = endIndex + 1;
                         } else if (endIndex == this.data.size - 1) {
-                            preIndex = endIndex - 1;
+                            digPreIndex = endIndex - 1;
                             nextIndex = 0;
                         } else {
-                            preIndex = endIndex - 1;
+                            digPreIndex = endIndex - 1;
                             nextIndex = endIndex + 1;
                         }
-                        if (preIndex < 0) {
-                            preIndex = 0
+                        if (digPreIndex < 0) {
+                            digPreIndex = 0
                         }
-                        if (preIndex > this.data.size - 1) {
-                            preIndex = this.data.size - 1
+                        if (digPreIndex > this.data.size - 1) {
+                            digPreIndex = this.data.size - 1
                         }
                         if (nextIndex < 0) {
                             nextIndex = 0
@@ -663,7 +663,7 @@ public class Banner {
                         }
                         let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
                         for (i in 0..this.transforms.size) {
-                            if (i == preIndex || i == nextIndex || i == endIndex) {
+                            if (i == digPreIndex || i == nextIndex || i == endIndex) {
                                 var itemWidth = this.swiperWidth;
                                 var itemHeight = this.swiperHeight;
                                 if (this.vertical) {
@@ -671,7 +671,7 @@ public class Banner {
                                     itemHeight = this.swiperWidth;
                                 }
                                 let emptyTransform = TransformInfo(pageWidth: itemWidth, pageHeight: itemHeight, currentOffset: Int64(offset), targetOffset: Int64(targetOffset),
-                                    startIndex: Int64(index), targetIndex: Int64(targetIndex), targetPreIndex: preIndex, targetNextIndex: nextIndex, transformType: TransformType.ANIMATE,
+                                    startIndex: Int64(index), targetIndex: Int64(targetIndex), targetPreIndex: digPreIndex, targetNextIndex: nextIndex, transformType: TransformType.ANIMATE,
                                     bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: 0, touchPreIndex: 0, touchNextIndex: 0)
                                 tempTransValue.add(emptyTransform)
                             } else {
@@ -701,10 +701,10 @@ public class Banner {
                     .index(this.currentPosition)
                     .prevMargin(Float64(this.bannerMargin.left).vp)
                     .nextMargin(Float64(this.bannerMargin.right).vp)
-                    .autoPlay(this.autoPlay)
                     .vertical(this.vertical)
                     .disableSwipe(this.disableSwipe)
                     .curve(this.curve)
+                    .autoPlay(this.autoPlay)
                     .duration(this.duration)
                     // 优先考虑bool为false不设置情况, 如果bool设置true, 没有设置dot和dig则为bool值, bool设置了并且设置了dot或者dig以具体设置为准
                     .indicator(false)

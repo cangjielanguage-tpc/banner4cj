@@ -35,8 +35,8 @@ struct Rect {
 
 @Component
 public class RectFIndicator {
-    private var settings: RenderingContextSettings = RenderingContextSettings(antialias: true)
-    private var context2D: CanvasRenderingContext2D = CanvasRenderingContext2D(this.settings)
+    private var rectSettings: RenderingContextSettings = RenderingContextSettings(antialias: true)
+    private var rectContext2D: CanvasRenderingContext2D = CanvasRenderingContext2D(this.rectSettings)
     @Watch[watchIndicatorConfig]
     @Link
     var indicatorConfig: IndicatorConfig
@@ -44,27 +44,28 @@ public class RectFIndicator {
     var undefinedFunction: ?() -> Unit = None
     private var canvasHasReady: Bool = false
     private var onReadyNext: ?() -> Unit = undefinedFunction
-    private var currentHeight: Float64 = 0.0
     private var currentWidth: Float64 = 0.0
+    private var currentHeight: Float64 = 0.0
 
     @State
     var compWidth: Float64 = 0.0
     @State
     var compHeight: Float64 = 0.0
 
-    var lastCompWidth: Float64 = 0.0
     var lastCompHeight: Float64 = 0.0
+    var lastCompWidth: Float64 = 0.0
+
 
     func watchIndicatorConfig() {
-        this.calculateCompWH()
+        this.calculateComp()
     }
 
     public override func aboutToAppear(): Unit {
-        this.calculateCompWH()
+        this.calculateComp()
     }
 
     func build() {
-        Canvas(this.context2D).onReady(
+        Canvas(this.rectContext2D).onReady(
             {
                 =>
                 this.canvasHasReady = true
@@ -75,19 +76,16 @@ public class RectFIndicator {
             }
         ).onAreaChange(
             {
-                oldValue, newValue =>
+                rectOldValue, newValue =>
                 this.currentWidth = newValue.width
                 this.currentHeight = newValue.height
-                Hilog.debug(0x00, "RectFIndicator",
-                    "dodo onAreaChange  this.currentWidth=${this.currentWidth}   this.currentHeight=${ this.currentHeight}"
-                )
                 this.drawIndicatorExecute()
             }
         ).width(this.compWidth).height(this.compHeight)
     }
 
     // 计算组件宽高
-    func calculateCompWH() {
+    func calculateComp() {
         let space = this.indicatorConfig.getIndicatorSpace() * Float64(this.indicatorConfig.getIndicatorSize() - 1)
         let normal = this.indicatorConfig.getNormalWidth() * Float64(this.indicatorConfig.getIndicatorSize() - 1)
         this.compWidth = space + normal + this.indicatorConfig.getSelectedWidth()
@@ -97,8 +95,8 @@ public class RectFIndicator {
             this.drawIndicatorExecute()
         }
 
-        this.lastCompHeight = this.compHeight
         this.lastCompWidth = this.compWidth
+        this.lastCompHeight = this.compHeight
         Hilog.debug(0x00, "RectFIndicator",
             "dodo onAreaChange  this.compWidth=${this.compWidth} this.compHeight=${this.compHeight}")
     }
@@ -123,7 +121,7 @@ public class RectFIndicator {
     }
 
     func drawIndicator(): Unit {
-        this.context2D.clearRect(0.0, 0.0, this.currentWidth, this.currentHeight)
+        this.rectContext2D.clearRect(0.0, 0.0, this.currentWidth, this.currentHeight)
 
         let count = this.indicatorConfig.getIndicatorSize()
         if (count <= 1) {
@@ -142,13 +140,13 @@ public class RectFIndicator {
                 this.indicatorConfig.getNormalWidth()
             }
 
-            this.context2D.beginPath()
-            this.context2D.fillStyle(color)
-            this.context2D.strokeStyle(color)
+            this.rectContext2D.beginPath()
+            this.rectContext2D.fillStyle(color)
+            this.rectContext2D.strokeStyle(color)
             let rect = Rect(left, 0.0, Float64(indicatorWidth), Float64(this.indicatorConfig.getHeight()))
-            this.drawRoundedRect(rect, this.indicatorConfig.getRadius(), this.context2D)
+            this.drawRoundedRect(rect, this.indicatorConfig.getRadius(), this.rectContext2D)
 
-            this.context2D.fill()
+            this.rectContext2D.fill()
 
             left = left + Float64(indicatorWidth) + Float64(this.indicatorConfig.getIndicatorSpace())
         }

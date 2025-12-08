@@ -50,7 +50,7 @@ public class PixelMapIndicator {
             }
         ).onAreaChange(
             {
-                oldValue, newValue =>
+                pxiOldValue, newValue =>
                 this.currentWidth = newValue.width
                 this.currentHeight = newValue.height
                 this.drawIndicatorExecute()
