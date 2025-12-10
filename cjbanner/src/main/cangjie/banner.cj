@@ -267,17 +267,17 @@ public class Banner {
                                     let dotTouchIndex: Int64 = Int64(dotIndex)
 
                                     var dotPreIndex: Int64 = 0
-                                    var nextIndex: Int64 = 0
+                                    var dotNextIndex: Int64 = 0
                                     // 极限值处理
                                     if (dotTouchIndex == 0) {
                                         dotPreIndex = this.data.size - 1
-                                        nextIndex = dotTouchIndex + 1
+                                        dotNextIndex = dotTouchIndex + 1
                                     } else if (dotTouchIndex == this.data.size - 1) {
                                         dotPreIndex = dotTouchIndex - 1
-                                        nextIndex = 0
+                                        dotNextIndex = 0
                                     } else {
                                         dotPreIndex = dotTouchIndex - 1
-                                        nextIndex = dotTouchIndex + 1
+                                        dotNextIndex = dotTouchIndex + 1
                                     }
                                     if (dotPreIndex < 0) {
                                         dotPreIndex = 0
@@ -285,11 +285,11 @@ public class Banner {
                                     if (dotPreIndex > this.data.size - 1) {
                                         dotPreIndex = this.data.size - 1
                                     }
-                                    if (nextIndex < 0) {
-                                        nextIndex = 0
+                                    if (dotNextIndex < 0) {
+                                        dotNextIndex = 0
                                     }
-                                    if (nextIndex > this.data.size - 1) {
-                                        nextIndex = this.data.size - 1
+                                    if (dotNextIndex > this.data.size - 1) {
+                                        dotNextIndex = this.data.size - 1
                                     }
 
                                 case _ => return
@@ -531,17 +531,17 @@ public class Banner {
                             let touchIndex = Int64(this.currentPosition)
 
                             var digPreIndex = 0
-                            var nextIndex = 0
+                            var digNextIndex = 0
                             // 极限值处理
                             if (touchIndex == 0) {
                                 digPreIndex = this.data.size - 1
-                                nextIndex = touchIndex + 1
+                                digNextIndex = touchIndex + 1
                             } else if (touchIndex == this.data.size - 1) {
                                 digPreIndex = touchIndex - 1
-                                nextIndex = 0
+                                digNextIndex = 0
                             } else {
                                 digPreIndex = touchIndex - 1
-                                nextIndex = touchIndex + 1
+                                digNextIndex = touchIndex + 1
                             }
                             if (digPreIndex < 0) {
                                 digPreIndex = 0
@@ -549,11 +549,11 @@ public class Banner {
                             if (digPreIndex > this.data.size - 1) {
                                 digPreIndex = this.data.size - 1
                             }
-                            if (nextIndex < 0) {
-                                nextIndex = 0
+                            if (digNextIndex < 0) {
+                                digNextIndex = 0
                             }
-                            if (nextIndex > this.data.size - 1) {
-                                nextIndex = this.data.size - 1
+                            if (digNextIndex > this.data.size - 1) {
+                                digNextIndex = this.data.size - 1
                             }
                         }
                     )
@@ -725,30 +725,30 @@ public class Banner {
                                     // offset > 0 左滑动, offset < 0 右滑动
                                     let touchIndex: Int64 = Int64(index)
 
-                                    var preIndex: Int64 = 0
-                                    var nextIndex: Int64 = 0
+                                    var otherPreIndex: Int64 = 0
+                                    var otherNextIndex: Int64 = 0
                                     // 极限值处理
                                     if (touchIndex == 0) {
-                                        preIndex = this.data.size - 1
-                                        nextIndex = touchIndex + 1
+                                        otherPreIndex = this.data.size - 1
+                                        otherNextIndex = touchIndex + 1
                                     } else if (touchIndex == this.data.size - 1) {
-                                        preIndex = touchIndex - 1
-                                        nextIndex = 0
+                                        otherPreIndex = touchIndex - 1
+                                        otherNextIndex = 0
                                     } else {
-                                        preIndex = touchIndex - 1
-                                        nextIndex = touchIndex + 1
+                                        otherPreIndex = touchIndex - 1
+                                        otherNextIndex = touchIndex + 1
                                     }
-                                    if (preIndex < 0) {
-                                        preIndex = 0
+                                    if (otherPreIndex < 0) {
+                                        otherPreIndex = 0
                                     }
-                                    if (preIndex > this.data.size - 1) {
-                                        preIndex = this.data.size - 1
+                                    if (otherPreIndex > this.data.size - 1) {
+                                        otherPreIndex = this.data.size - 1
                                     }
-                                    if (nextIndex < 0) {
-                                        nextIndex = 0
+                                    if (otherNextIndex < 0) {
+                                        otherNextIndex = 0
                                     }
-                                    if (nextIndex > this.data.size - 1) {
-                                        nextIndex = this.data.size - 1
+                                    if (otherNextIndex > this.data.size - 1) {
+                                        otherNextIndex = this.data.size - 1
                                     }
 
                                 case _ => return
@@ -799,24 +799,24 @@ public class Banner {
                       // offset > 0 左滑动, offset < 0 右滑动
                       let touchIndex: Int64 = Int64(index)
 
-                      var preIndex = 0;
+                      var otherPreIndex = 0;
                       var nextIndex = 0;
                       // 极限值处理
                       if (touchIndex == 0) {
-                        preIndex = this.data.size - 1;
+                        otherPreIndex = this.data.size - 1;
                         nextIndex = touchIndex + 1;
                       } else if (touchIndex == this.data.size - 1) {
-                        preIndex = touchIndex - 1;
+                        otherPreIndex = touchIndex - 1;
                         nextIndex = 0;
                       } else {
-                        preIndex = touchIndex - 1;
+                        otherPreIndex = touchIndex - 1;
                         nextIndex = touchIndex + 1;
                       }
-                      if (preIndex < 0) {
-                        preIndex = 0
+                      if (otherPreIndex < 0) {
+                        otherPreIndex = 0
                       }
-                      if (preIndex > this.data.size - 1) {
-                        preIndex = this.data.size - 1
+                      if (otherPreIndex > this.data.size - 1) {
+                        otherPreIndex = this.data.size - 1
                       }
                       if (nextIndex < 0) {
                         nextIndex = 0
@@ -828,7 +828,7 @@ public class Banner {
                       let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
                       // 百分比为负 当前页面向右滑动
                       for (i in 0..this.transforms.size) {
-                        if (i == preIndex || i == nextIndex || i == touchIndex) {
+                        if (i == otherPreIndex || i == nextIndex || i == touchIndex) {
 
                             var itemWidth = this.swiperWidth;
                             var itemHeight = this.swiperHeight;
@@ -840,7 +840,7 @@ public class Banner {
                             }
                             let emptyTransform = TransformInfo(pageWidth: itemWidth, pageHeight: itemHeight, currentOffset: Int64(offset), targetOffset: 0,
                                 startIndex: 0, targetIndex: 0, targetPreIndex: 0, targetNextIndex: 0, transformType: TransformType.GESTURE,
-                                bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: touchIndex, touchPreIndex: preIndex, touchNextIndex: nextIndex)
+                                bannerDuration: Int32(this.duration), bannerCurve: this.curve, touchIndex: touchIndex, touchPreIndex: otherPreIndex, touchNextIndex: nextIndex)
 
                             tempTransValue.add(emptyTransform)
 
