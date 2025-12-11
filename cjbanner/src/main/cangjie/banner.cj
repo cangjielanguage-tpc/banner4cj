@@ -351,17 +351,18 @@ public class Banner {
                         dotPreIndex = touchIndex - 1;
                         nextIndex = touchIndex + 1;
                       }
-                      if (dotPreIndex < 0) {
-                        dotPreIndex = 0
-                      }
-                      if (dotPreIndex > this.data.size - 1) {
-                        dotPreIndex = this.data.size - 1
-                      }
+
                       if (nextIndex < 0) {
                         nextIndex = 0
                       }
                       if (nextIndex > this.data.size - 1) {
                         nextIndex = this.data.size - 1
+                      }
+                      if (dotPreIndex < 0) {
+                        dotPreIndex = 0
+                      }
+                      if (dotPreIndex > this.data.size - 1) {
+                        dotPreIndex = this.data.size - 1
                       }
 
                       let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
@@ -507,17 +508,17 @@ public class Banner {
                                         digPreIndex = touchIndex - 1
                                         digNextIndex = touchIndex + 1
                                     }
-                                    if (digPreIndex < 0) {
-                                        digPreIndex = 0
-                                    }
-                                    if (digPreIndex > this.data.size - 1) {
-                                        digPreIndex = this.data.size - 1
-                                    }
                                     if (digNextIndex < 0) {
                                         digNextIndex = 0
                                     }
                                     if (digNextIndex > this.data.size - 1) {
                                         digNextIndex = this.data.size - 1
+                                    }
+                                    if (digPreIndex < 0) {
+                                        digPreIndex = 0
+                                    }
+                                    if (digPreIndex > this.data.size - 1) {
+                                        digPreIndex = this.data.size - 1
                                     }
                                 case _ => return
                             }
@@ -583,16 +584,15 @@ public class Banner {
                       if (digPreIndex < 0) {
                         digPreIndex = 0
                       }
-                      if (digPreIndex > this.data.size - 1) {
-                        digPreIndex = this.data.size - 1
-                      }
                       if (nextIndex < 0) {
                         nextIndex = 0
+                      }
+                      if (digPreIndex > this.data.size - 1) {
+                        digPreIndex = this.data.size - 1
                       }
                       if (nextIndex > this.data.size - 1) {
                         nextIndex = this.data.size - 1
                       }
-
 
                       let tempTransValue: ArrayList<TransformInfo> = ArrayList<TransformInfo>()
                       // 百分比为负 当前页面向右滑动

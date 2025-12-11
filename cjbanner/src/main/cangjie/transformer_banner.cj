@@ -1133,12 +1133,10 @@ public class TransformerBanner {
             }
 
             this.opacityValue = 1.0
-            this.translateX = 0.0
-            this.translateY = 0.0
-
             this.scaleX = 1.0
             this.scaleY = 1.0
-
+            this.translateX = 0.0
+            this.translateY = 0.0
             this.rotateX = 0.0
             this.rotateY = 0.0
             this.rotateZ = 1.0
@@ -1491,13 +1489,12 @@ public class TransformerBanner {
                 itemHeight = this.stackWidth
             }
 
-            this.opacityValue = 1.0
             this.translateX = 0.0
             this.translateY = 0.0
 
             this.scaleX = 1.0
             this.scaleY = 1.0
-
+            this.opacityValue = 1.0
             this.rotateX = 0.0
             this.rotateY = 0.0
             this.rotateZ = 1.0
