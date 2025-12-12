@@ -26,7 +26,7 @@ public class PixelMapIndicator {
 
     var undefinedFunction: ?() -> Unit = None
     private var canvasHasReady: Bool = false
-    private var onReadyNext: ?() -> Unit = undefinedFunction
+    private var pixOnReadyNext: ?() -> Unit = undefinedFunction
     private var currentHeight: Float64 = 0.0
     private var currentWidth: Float64 = 0.0
 
@@ -43,9 +43,9 @@ public class PixelMapIndicator {
             {
                 =>
                 this.canvasHasReady = true
-                if (let Some(v) <- this.onReadyNext) {
+                if (let Some(v) <- this.pixOnReadyNext) {
                     v()
-                    this.onReadyNext = this.undefinedFunction
+                    this.pixOnReadyNext = this.undefinedFunction
                 }
             }
         ).onAreaChange(
@@ -91,7 +91,7 @@ public class PixelMapIndicator {
     func runNextFunction(nextFunction: () -> Unit) {
         if (!this.canvasHasReady) {
             // canvas未初始化完成
-            this.onReadyNext = nextFunction
+            this.pixOnReadyNext = nextFunction
         } else {
             nextFunction()
         }

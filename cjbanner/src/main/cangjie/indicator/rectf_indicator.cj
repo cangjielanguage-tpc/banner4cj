@@ -43,7 +43,7 @@ public class RectFIndicator {
 
     var undefinedFunction: ?() -> Unit = None
     private var canvasHasReady: Bool = false
-    private var onReadyNext: ?() -> Unit = undefinedFunction
+    private var rectOnReadyNext: ?() -> Unit = undefinedFunction
     private var currentWidth: Float64 = 0.0
     private var currentHeight: Float64 = 0.0
 
@@ -69,9 +69,9 @@ public class RectFIndicator {
             {
                 =>
                 this.canvasHasReady = true
-                if (let Some(v) <- this.onReadyNext) {
+                if (let Some(v) <- this.rectOnReadyNext) {
                     v()
-                    this.onReadyNext = this.undefinedFunction
+                    this.rectOnReadyNext = this.undefinedFunction
                 }
             }
         ).onAreaChange(
@@ -110,7 +110,7 @@ public class RectFIndicator {
     func runNextFunction(nextFunction: () -> Unit) {
         if (!this.canvasHasReady) {
             // canvas未初始化完成
-            this.onReadyNext = nextFunction
+            this.rectOnReadyNext = nextFunction
         } else {
             nextFunction()
         }
@@ -128,13 +128,13 @@ public class RectFIndicator {
             return
         }
         var left: Float64 = 0.0
-        for (i in 0..count) {
-            let color = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
+        for (j in 0..count) {
+            let color = if (this.indicatorConfig.getCurrentPosition() == Int32(j)) {
                 this.indicatorConfig.getSelectedColor()
             } else {
                 this.indicatorConfig.getNormalColor()
             }
-            let indicatorWidth = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
+            let indicatorWidth = if (this.indicatorConfig.getCurrentPosition() == Int32(j)) {
                 this.indicatorConfig.getSelectedWidth()
             } else {
                 this.indicatorConfig.getNormalWidth()

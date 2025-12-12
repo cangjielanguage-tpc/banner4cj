@@ -17,8 +17,8 @@ public class RoundLinesIndicator {
     var indicatorConfig: IndicatorConfig
 
     var undefinedFunction: ?() -> Unit = None
+    private var roundOnReadyNext: ?() -> Unit = undefinedFunction
     private var canvasHasReady: Bool = false
-    private var onReadyNext: ?() -> Unit = undefinedFunction
     private var currentHeight: Float64 = 0.0
     private var currentWidth: Float64 = 0.0
 
@@ -27,8 +27,9 @@ public class RoundLinesIndicator {
     @State
     var compHeight: Float64 = 0.0
 
-    var lastCompWidth: Float64 = 0.0
     var lastCompHeight: Float64 = 0.0
+    var lastCompWidth: Float64 = 0.0
+
 
     func watchIndicatorConfig() {
         this.calculateCompWH()
@@ -36,26 +37,6 @@ public class RoundLinesIndicator {
 
     public override func aboutToAppear(): Unit {
         this.calculateCompWH()
-    }
-
-    func build() {
-        Canvas(this.context2D).onReady(
-            {
-                =>
-                this.canvasHasReady = true
-                if (let Some(v) <- this.onReadyNext) {
-                    v()
-                    this.onReadyNext = this.undefinedFunction
-                }
-            }
-        ).onAreaChange(
-            {
-                roundOldValue, newValue =>
-                this.currentWidth = newValue.width
-                this.currentHeight = newValue.height
-                this.drawIndicatorExecute()
-            }
-        ).width(this.compWidth).height(this.compHeight)
     }
 
     // 计算组件宽高
@@ -73,6 +54,26 @@ public class RoundLinesIndicator {
             "dodo onAreaChange  this.compWidth=${this.compWidth} this.compHeight=${this.compHeight}")
     }
 
+    func build() {
+        Canvas(this.context2D).onReady(
+            {
+                =>
+                this.canvasHasReady = true
+                if (let Some(v) <- this.roundOnReadyNext) {
+                    v()
+                    this.roundOnReadyNext = this.undefinedFunction
+                }
+            }
+        ).onAreaChange(
+            {
+                roundOldValue, newValue =>
+                this.currentWidth = newValue.width
+                this.currentHeight = newValue.height
+                this.drawIndicatorExecute()
+            }
+        ).width(this.compWidth).height(this.compHeight)
+    }
+
     /**
      * 为了保证执行方法在canvas的onReay之后
      * 如果onReady未初始化,则将最新的绘制生命周期绑定到onReadNext上
@@ -82,7 +83,7 @@ public class RoundLinesIndicator {
     func runNextFunction(nextFunction: () -> Unit) {
         if (!this.canvasHasReady) {
             // canvas未初始化完成
-            this.onReadyNext = nextFunction
+            this.roundOnReadyNext = nextFunction
         } else {
             nextFunction()
         }
@@ -107,8 +108,8 @@ public class RoundLinesIndicator {
         this.context2D.fill()
 
         let left = 0
-        for (i in 0..count) {
-            let color = if (this.indicatorConfig.getCurrentPosition() == Int32(i)) {
+        for (c in 0..count) {
+            let color = if (this.indicatorConfig.getCurrentPosition() == Int32(c)) {
                 this.indicatorConfig.getSelectedColor()
             } else {
                 this.indicatorConfig.getNormalColor()

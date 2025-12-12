@@ -26,29 +26,28 @@ public class CircleIndicator {
     var undefinedFunction: ?() -> Unit = None
     private var canvasHasReady: Bool = false
     private var onReadyNext: ?() -> Unit = undefinedFunction
-    private var currentHeight: Float64 = 0.0
     private var currentWidth: Float64 = 0.0
+    private var currentHeight: Float64 = 0.0
 
     @State
-    var compWidth: Float64 = 0.0
-    @State
     var compHeight: Float64 = 0.0
+    @State
+    var compWidth: Float64 = 0.0
 
     var lastCompWidth: Float64 = 0.0
     var lastCompHeight: Float64 = 0.0
-
-    func watchIndicatorConfig() {
-        this.calculateCompWH()
-    }
 
     protected override func aboutToAppear() {
         this.calculateCompWH()
     }
 
+    func watchIndicatorConfig() {
+        this.calculateCompWH()
+    }
+
     func build() {
         Canvas(this.context2D).onReady(
-            {
-                =>
+            {=>
                 this.canvasHasReady = true
                 if (let Some(v) <- this.onReadyNext) {
                     v()

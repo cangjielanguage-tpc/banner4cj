@@ -321,11 +321,11 @@ public class TransformerBanner {
             if (this.index == transformInfo.touchIndex) {
                 return;
             }
-            var itemWidth = this.stackWidth
             var itemHeight = this.stackHeight
+            var itemWidth = this.stackWidth
             if (this.verticalMode) {
-                itemWidth = this.stackHeight
                 itemHeight = this.stackWidth
+                itemWidth = this.stackHeight
             }
             this.opacityValue = this.mAlphaPageAlphaValue
             this.initMatrix4()
@@ -576,8 +576,8 @@ public class TransformerBanner {
             if (this.index == transformInfo.touchIndex) {
                 return;
             }
-            var depthItemWidth = this.stackWidth
             var itemHeight = this.stackHeight
+            var depthItemWidth = this.stackWidth
             if (this.verticalMode) {
                 depthItemWidth = this.stackHeight
                 itemHeight = this.stackWidth
@@ -733,10 +733,10 @@ public class TransformerBanner {
 
     func depthMinStatus() {
         this.opacityValue = 1.0
-        this.translateX = 0.0
-        this.translateY = 0.0
         this.scaleX = 1.0
         this.scaleY = 1.0
+        this.translateX = 0.0
+        this.translateY = 0.0
         this.rotateX = 0.0
         this.rotateY = 0.0
         this.rotateZ = 1.0
@@ -792,14 +792,14 @@ public class TransformerBanner {
             if (this.index == transformInfo.touchIndex) {
                 return;
             }
-            this.scaleX = this.mMZScaleInScaleValue
             this.scaleY = this.mMZScaleInScaleValue
+            this.scaleX = this.mMZScaleInScaleValue
 
-            var itemWidth = this.stackWidth
+            var leftItemWidth = this.stackWidth
             if (this.verticalMode) {
-                itemWidth = this.stackHeight
+                leftItemWidth = this.stackHeight
             }
-            this.translateX = vp2px((1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0)
+            this.translateX = vp2px((1.0 - this.mMZScaleInScaleValue) * (leftItemWidth) / 2.0)
             this.initMatrix4()
         }
 
@@ -812,12 +812,12 @@ public class TransformerBanner {
             this.scaleX = this.mMZScaleInScaleValue
             this.scaleY = this.mMZScaleInScaleValue
 
-            var itemWidth = this.stackWidth
+            var rightItemWidth = this.stackWidth
             if (this.verticalMode) {
-                itemWidth = this.stackHeight
+                rightItemWidth = this.stackHeight
             }
 
-            this.translateX = vp2px(-(1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0)
+            this.translateX = vp2px(-(1.0 - this.mMZScaleInScaleValue) * (rightItemWidth) / 2.0)
             this.initMatrix4()
         }
         if (this.bannerPreMargin.right > 0.0 && this.index == transformInfo.touchIndex + 1
@@ -829,12 +829,12 @@ public class TransformerBanner {
             this.scaleX = this.mMZScaleInScaleValue
             this.scaleY = this.mMZScaleInScaleValue
 
-            var itemWidth = this.stackWidth
+            var rItemWidth = this.stackWidth
             if (this.verticalMode) {
-                itemWidth = this.stackHeight
+                rItemWidth = this.stackHeight
             }
 
-            this.translateX = vp2px(-(1.0 - this.mMZScaleInScaleValue) * (itemWidth) / 2.0)
+            this.translateX = vp2px(-(1.0 - this.mMZScaleInScaleValue) * (rItemWidth) / 2.0)
             this.initMatrix4()
         }
 
@@ -1069,8 +1069,8 @@ public class TransformerBanner {
             if (this.index == transformInfo.touchIndex) {
                 return;
             }
-            var rotateItemWidth = this.stackWidth
             var itemHeight = this.stackHeight
+            var rotateItemWidth = this.stackWidth
             if (this.verticalMode) {
                 rotateItemWidth = this.stackHeight
                 itemHeight = this.stackWidth
@@ -1993,16 +1993,16 @@ public class TransformerBanner {
                 return;
             }
             var scaleItemWidth = this.stackWidth
-            var itemHeight = this.stackHeight
+            var scaleItemHeight = this.stackHeight
             if (this.verticalMode) {
                 scaleItemWidth = this.stackHeight
-                itemHeight = this.stackWidth
+                scaleItemHeight = this.stackWidth
             }
             this.scaleX = this.mScaleInPageMinScale
             this.scaleY = this.mScaleInPageMinScale
             //FIXME vp2px
             this.scaleCenterX = scaleItemWidth - scaleItemWidth / 2.0
-            this.scaleCenterY = itemHeight / 2.0 - itemHeight / 2.0
+            this.scaleCenterY = scaleItemHeight / 2.0 - scaleItemHeight / 2.0
             this.initMatrix4()
         }
 
@@ -2290,14 +2290,14 @@ public class TransformerBanner {
                 return;
             }
             var zoomItemWidth = this.stackWidth
-            var itemHeight = this.stackHeight
+            var zoomItemHeight = this.stackHeight
             if (this.verticalMode) {
                 zoomItemWidth = this.stackHeight
-                itemHeight = this.stackWidth
+                zoomItemHeight = this.stackWidth
             }
 
             let scaleFactor = this.mZoomOutMinScale
-            let vertMargin = itemHeight * (1.0 - scaleFactor) / 2.0
+            let vertMargin = zoomItemHeight * (1.0 - scaleFactor) / 2.0
 
             let horzMargin = zoomItemWidth * (1.0 - scaleFactor) / 2.0
             this.translateX = horzMargin - vertMargin / 2.0
@@ -2484,9 +2484,9 @@ public class TransformerBanner {
 
     func zoomOutPageMaxStatus() {
         let scaleFactor = this.mZoomOutMinScale
+        let horzMargin = this.getItemWidth() * (1.0 - scaleFactor) / 2.0
         let vertMargin = this.getItemHeight() * (1.0 - scaleFactor) / 2.0
 
-        let horzMargin = this.getItemWidth() * (1.0 - scaleFactor) / 2.0
         this.translateX = -horzMargin + vertMargin / 2.0
         this.scaleX = scaleFactor
         this.scaleY = scaleFactor
@@ -2524,9 +2524,9 @@ public class TransformerBanner {
 
     func zoomOutPageMinStatus() {
         let scaleFactor = this.mZoomOutMinScale
+        let horzMargin = this.getItemWidth() * (1.0 - scaleFactor) / 2.0
         let vertMargin = this.getItemHeight() * (1.0 - scaleFactor) / 2.0
 
-        let horzMargin = this.getItemWidth() * (1.0 - scaleFactor) / 2.0
         this.translateX = horzMargin - vertMargin / 2.0
         this.scaleX = scaleFactor
         this.scaleY = scaleFactor
