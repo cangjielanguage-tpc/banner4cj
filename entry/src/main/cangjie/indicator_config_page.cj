@@ -337,7 +337,7 @@ class IndicatorConfigPage {
     func build() {
         Scroll() {
             Column() {
-                Button("点击返回上一页").width(100.percent).height(50).margin(10).onClick() {
+                Button("点击返回上一页").width(100.percent).height(50).margin(10).id("点击返回上一页").onClick() {
                     => Router.back()
                 }
                 Column() {

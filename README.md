@@ -3,10 +3,10 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.2-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-NA-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.1.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-90%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -44,51 +44,44 @@ banner4cj 是一个banner库，常用于广告图片轮播场景。它是一个�
 主要类和函数接口说明详见 [API](doc/feature_api.md)
 
 ## 使用说明
+### 编译构建
 
-1. 通过 module 引入
-    1. 克隆下载项目
-    2. 将 banner 模块拷贝到应用项目下
-    3. 修改自身应用 entry 下的 oh-package.json5 文件，在 dependencies 字段添加 "banner": "file:../banner"
-      ```json
-      {
-         "name": "entry",
-         "version": "1.0.0",
-         "description": "Please describe the basic information.",
-         "main": "",
-         "author": "",
-         "license": "",
-        "dependencies": {
-            "banner": "file:../banner"
-        }
-      }
-      ```
-    4. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，在 [dependencies] 字段下添加 banner = {path = "../../../../banner/src/main/cangjie", version = "1.0.0"}
-       ```toml
-       [dependencies]
-           banner = {path = "../../../../banner/src/main/cangjie", version = "1.0.0"}
-       ```
-    5. 在项目中使用 import banner.* 引用 banner 项目
-       ```cangjie
-       import banner.*
-       ```
-2. 把 banner4cj 作为三方库依赖引入
-    1. 目标工程把 banner4cj 依赖库作为 git submodule 引入
+1. 源码编译
 
-    ```
-    > cd $工程根目录
-    > mkdir third-party
-    > cd third-party
-    > git submodule add "https://gitcode.com/Cangjie-TPC/banner4cj.git"
-    ```
-    2. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，添加依赖
-    ```toml
-    [dependencies]
-        banner = {path = "../../../../third-party/banner4cj/banner/src/main/cangjie", version = "1.0.0"}
-     ```
-    3. 在项目中使用 banner 组件
-       ```cangjie
-       import banner.*
-       ```
+```shell
+   1.下载源码 
+   git clone https://gitcode.com/Cangjie-TPC/banner4cj.git
+   
+   2.引用源码
+   复制cjbanner模块,粘贴到自身项目根级目录,并在cjpm.toml中添加依赖
+   
+    [dependencies.cjbanner]
+       path = "../cjbanner"
+      
+   3.使用源码
+   import cjbanner.*
+   
+```
+
+2. har包编译
+
+```shell
+   1.下载源码 
+   git clone https://gitcode.com/Cangjie-TPC/banner4cj.git
+   
+   2.har包编译
+   选中cjbanner模块,点击 Build -> Make Module 'cjbanner' 等待编译完成
+   
+   3.使用har包
+   获取har包 cjbanner\build\default\outputs\default\cjbanner.har 复制到自身项目/libs下,并在oh-package.json5中添加依赖
+     "dependencies": {
+       "cjbanner": "file:./libs/cjbanner.har"
+     }
+
+   4.使用源码
+   import cjbanner.*
+   
+```
 
 ## 功能示例
 
@@ -277,9 +270,9 @@ class BannerSamplePage {
 ## 约束与限制
 在下述版本验证通过：
 
-    DevEco Studio 5.1.0 Release 
-    Cangjie Support Plugin 5.1.0.828
-    Cangjie Compiler: 1.0.0 (cjnative)
+    DevEco Studio 6.1.1 Release(6.1.1.280)
+
+- SdkVersion需使用20及以上版本
 
 ## 开源协议
 
