@@ -1,8 +1,12 @@
 package ohos_app_cangjie_entry
 
 import kit.AbilityKit.*
-internal import ohos.base.AppLog
+import kit.PerformanceAnalysisKit.Hilog
 internal import ohos.ability.UIAbilityContext
+import ohos.ability.Want
+import ohos.ability.UIAbility
+import ohos.ability.LaunchParam
+import ohos.ability.LaunchReason
 internal import ohos.ability.AbilityStage
 import ohos.window.WindowStage
 
@@ -29,7 +33,6 @@ public class Global {
     }
 }
 
-
 class MainAbility <: UIAbility {
     public init() {
         super()
@@ -37,16 +40,16 @@ class MainAbility <: UIAbility {
     }
 
     public override func onCreate(want: Want, launchParam: LaunchParam): Unit {
-        AppLog.info("MainAbility OnCreated.${want.abilityName}")
+        Hilog.info(1, "Cangjie", "MainAbility OnCreated.${want.abilityName}")
         Global._abilityContext = this.context
         match (launchParam.launchReason) {
-            case LaunchReason.START_ABILITY => AppLog.info("START_ABILITY")
+            case LaunchReason.START_ABILITY => Hilog.info(1, "Cangjie", "START_ABILITY")
             case _ => ()
         }
     }
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
-        AppLog.info("MainAbility onWindowStageCreate.")
+        Hilog.info(1, "Cangjie", "MainAbility onWindowStageCreate.")
         windowStage.loadContent("EntryView")
     }
 }

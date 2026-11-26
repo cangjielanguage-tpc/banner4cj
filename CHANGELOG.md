@@ -1,3 +1,9 @@
+## 1.0.2
+
+- 适配 DevEco Studio 6.1.1 Release(6.1.1.280)
+
+## 1.0.1
+- DevEco Studio 5.1.1 Release(5.1.1.840)
 
 ## 1.0.0
 

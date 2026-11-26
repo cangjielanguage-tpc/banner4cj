@@ -1,6 +1,3 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
- */
 package ohos_app_cangjie_entry
 
 import kit.UIKit.*
@@ -132,7 +129,7 @@ class BannerSamplePage {
     func build() {
         Scroll() {
             Column() {
-                Button("点击返回上一页").width(100.percent).height(50).margin(10).onClick({
+                Button("点击返回上一页").width(100.percent).height(50).margin(10).id("点击返回上一页").onClick({
                     event => Router.back()
                 })
                 Text("缩放渐变动效展示+指示器与banner分离").margin(top: 20, bottom: 20)

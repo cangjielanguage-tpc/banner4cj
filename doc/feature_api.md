@@ -235,6 +235,20 @@ public class BannerOptions {
      * 动画效果 
      */ 
     var animatedEnum: AnimatedEnum = AnimatedEnum.NonePage
+    
+    /*
+     * 设置动画配置类
+     * 
+     * 参数 config - AnimatedConfig对象
+     */
+    public func setAnimatedConfig(config: ?AnimatedConfig): Unit
+    
+    /*
+     * 设置动画类型
+     * 
+     * 参数 animatedType - 动画类型
+     */
+    public func setAnimatedEnum(animatedType: ?AnimatedEnum): Unit
 }
 ```
 
@@ -271,9 +285,9 @@ public class AnimatedConfig {
      *
      * 返回值 Unit
      */   
-    public init(AlphaPage_minAlpha: UInt32, DepthPage_minScale: UInt32, MZScaleIn_minScale: Int64,
-        RotateDownPage_maxRotate: Int64, RotateUpPage_maxRotate: Int64, RotateY_maxRotate: Int64,
-        ScaleIn_minScale: Int64, ZoomOutPage_minScale: Int64, ZoomOutPage_minAlpha: Int64): Unit
+    public init(AlphaPage_minAlpha!: Float32, DepthPage_minScale!: Float32, MZScaleIn_minScale!: Float32,
+        RotateDownPage_maxRotate!: Int64, RotateUpPage_maxRotate!: Int64, RotateY_maxRotate!: Int64,
+        ScaleIn_minScale!: Float32, ZoomOutPage_minScale!: Float32, ZoomOutPage_minAlpha!: Float32): Unit
 }
 ```
 
@@ -426,18 +440,6 @@ public enum AnimatedEnum <: Equatable<AnimatedEnum> {
      * 
      * 返回值 Int64 - 动画效果index
      */   
-    public func value(): Int64 {
-        return match (this) {
-            case NonePage => 0
-            case AlphaPage => 1
-            case DepthPage => 2
-            case MZScaleIn => 3
-            case RotateDownPage => 4
-            case RotateUpPage => 5
-            case RotateY => 6
-            case ScaleIn => 7
-            case ZoomOutPage => 8
-        }
-    }
+    public func value(): Int64
 }
 ```
